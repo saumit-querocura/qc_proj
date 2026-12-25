@@ -1,0 +1,22 @@
+/* The pages for hospitals and doctors: the same stream, at night. Only the public landing; the signed-in app is untouched. */
+body.flowing:has(#public:not([hidden])), body.flowing.dr, body.flowing.hs { background: transparent !important; }
+body.flowing .lux { background: none; }
+.flowing .lx-hero, .flowing .hs-intro, .flowing.hs .hs-main, .flowing.hs .hs-screen { background: none !important; }
+.flowing .lx-hero::before { content: ""; position: absolute; inset: 0; z-index: -2; background: radial-gradient(900px 600px at 78% 45%, #4a1f55, transparent 65%), linear-gradient(170deg, #2f1540, #1d0c28 75%); }
+.flowing.hs::before { content: ""; position: fixed; inset: 0; z-index: -2; background: radial-gradient(900px 600px at 78% 45%, #4a1f55, transparent 65%), linear-gradient(170deg, #2f1540, #1d0c28 75%); }
+.flowing .lx-sec:not(.lx-dark):not(.lx-twin), .flowing .hp-sec { background: none; }
+.flowing .lx-hero, .flowing .hs-intro { position: relative; isolation: isolate; }
+.flowing .lx-hero-in { display: block; } .flowing .lx-copy { max-width: 520px; } .flowing .lx-hero h1 { font-size: clamp(40px, 4.8vw, 72px); } .flowing .lx-hero { align-items: flex-start; } .flowing .lx-hero-in { padding-top: clamp(36px, 5vw, 84px); padding-bottom: 70px; }
+.flowing .scene.scene-night { --name: url("bio/clinic-night.webp?v=1"); } .flowing .lx-hero .scene { top: 0; }
+.look { display: flex; flex-wrap: wrap; gap: 8px; margin: 26px 0 4px; }
+.pro-show button { font: 600 15px/1 'Mukta', sans-serif; padding: 11px 17px; border-radius: 999px; cursor: pointer; color: #f6f1e7; background: rgba(30,12,36,.5); border: 1px solid rgba(246,241,231,.28); } .pro-show button[aria-pressed="true"] { background: #f0dcae; color: #2a1238; border-color: transparent; }
+[data-screen][hidden] { display: none; }
+@media (min-width: 980px) { .flowing .lx-hero { min-height: 46vw; } }
+@media (max-width: 979px) { .flowing .lx-hero-in { padding-top: calc(min(86vw, 440px) - 14px) !important; } .flowing .scene.scene-night { --name: url("bio/clinic-night.webp?v=1"); } }
+@media (max-width: 560px) { .flowing.hs .hp-nav a:not(.btn), .flowing.hs .hp-tag { display: none; } .flowing .hp-nav .btn { white-space: nowrap; } }
+.flowing .hs-intro { overflow: clip visible; } .flowing .hs-intro > .scene { position: absolute; max-width: none; margin: 0; top: 0; } .flowing .hs-intro > .flow-from { position: absolute; max-width: none; margin: 0; } .flowing .hs-intro-in { display: block; } .flowing .hs-intro-copy { max-width: 560px; }
+@media (max-width: 979px) { .flowing .hs-intro { padding-top: calc(min(86vw, 440px) - 10px); } }
+@media (max-width: 699px) { .flowing .scene.scene-night { --name: url("bio/clinic-night-p.webp?v=1"); } }
+
+.flowing details > summary { list-style: none; position: relative; padding-right: 46px !important; } .flowing details > summary::-webkit-details-marker { display: none; }
+.flowing details > summary::after { content: ""; position: absolute; right: 18px; top: 50%; width: 13px; height: 13px; margin-top: -6.5px; background: linear-gradient(#b9812a, #b9812a) center / 100% 1.5px no-repeat, linear-gradient(#b9812a, #b9812a) center / 1.5px 100% no-repeat; transition: rotate .3s; } .flowing details[open] > summary::after { rotate: 45deg; }

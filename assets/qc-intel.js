@@ -16,7 +16,7 @@
   function hi() { return !!(window.QCI18n && window.QCI18n.lang === "hi"); }
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
 
-  var COLOR = { sys_bp: "#e2654a", dia_bp: "#f0a07a", pulse: "#d6457a", spo2: "#2f8fd1", temp: "#d9961c", glucose: "#7c6fdb", weight: "#0e8f83" };
+  var COLOR = { sys_bp: "#e2654a", dia_bp: "#f0a07a", pulse: "#d6457a", spo2: "#2f8fd1", temp: "#d9961c", glucose: "#8a5cc4", weight: "#0e8f83" };
   var ICON = { sys_bp: "❤️", dia_bp: "❤️", pulse: "💓", spo2: "🫁", temp: "🌡️", glucose: "🩸", weight: "⚖️" };
   var KIND_IC = { unusual: "🎯", trend: "📈", step: "⚡", usual_out: "📏", tod: "🕐", variability: "〰️", correlation: "🔗", symptom_link: "🤒", steady: "✅" };
   var SEV = { caution: "Worth acting on", watch: "Worth watching", info: "Good to know", good: "Looking good" };

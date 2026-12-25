@@ -1,254 +1,254 @@
 {
  "about": {
-  "date": "2026-11-16",
-  "hash": "5a105c92fc88"
+  "date": "2026-12-25",
+  "hash": "7ad8319e5238"
  },
  "ai-medical-imaging": {
-  "date": "2026-11-16",
-  "hash": "c2b227898a63"
+  "date": "2026-12-25",
+  "hash": "a8f1430ffc66"
  },
  "bed-management-system": {
-  "date": "2026-11-16",
-  "hash": "6255dc2bbb2f"
+  "date": "2026-12-25",
+  "hash": "9996897710c6"
  },
  "calculators": {
-  "date": "2026-11-16",
-  "hash": "0cdd653a54ca"
+  "date": "2026-12-25",
+  "hash": "56a77fd9544b"
  },
  "calculators/bed-occupancy-rate": {
-  "date": "2026-11-16",
-  "hash": "0c276e1a5856"
+  "date": "2026-12-25",
+  "hash": "c57adcfe4054"
  },
  "calculators/blood-pressure-checker": {
-  "date": "2026-11-16",
-  "hash": "42123c3e9998"
+  "date": "2026-12-25",
+  "hash": "faa6a8a01bdd"
  },
  "calculators/bmi-calculator": {
-  "date": "2026-11-16",
-  "hash": "5a7838045469"
+  "date": "2026-12-25",
+  "hash": "3f315cb2c166"
  },
  "calculators/hba1c-to-average-glucose": {
-  "date": "2026-11-16",
-  "hash": "34fbbecc2bd5"
+  "date": "2026-12-25",
+  "hash": "8aa76bb1b534"
  },
  "calculators/medicine-schedule-maker": {
-  "date": "2026-11-16",
-  "hash": "4b450c879257"
+  "date": "2026-12-25",
+  "hash": "59436afe0155"
  },
  "calculators/opd-capacity-planner": {
-  "date": "2026-11-16",
-  "hash": "fa7dbc8a600f"
+  "date": "2026-12-25",
+  "hash": "999be7d0b66c"
  },
  "calculators/pregnancy-due-date": {
-  "date": "2026-11-16",
-  "hash": "434d8d4a0d8e"
+  "date": "2026-12-25",
+  "hash": "28d1c7efe4b6"
  },
  "calculators/qtc-calculator": {
-  "date": "2026-11-16",
-  "hash": "5381842de8a1"
+  "date": "2026-12-25",
+  "hash": "9caf712688ea"
  },
  "clinic-management-software": {
-  "date": "2026-11-16",
-  "hash": "d0574e198e3d"
+  "date": "2026-12-25",
+  "hash": "284ae027fdb6"
  },
  "connected-healthcare": {
-  "date": "2026-11-16",
-  "hash": "6df6eb329822"
+  "date": "2026-12-25",
+  "hash": "84784c02e961"
  },
  "dental-clinic-software": {
-  "date": "2026-11-16",
-  "hash": "3c0c97de1ffc"
+  "date": "2026-12-25",
+  "hash": "03ee29c3bf73"
  },
  "diagnostic-centre-software": {
-  "date": "2026-11-16",
-  "hash": "88476981b798"
+  "date": "2026-12-25",
+  "hash": "3535ff6438f8"
  },
  "dialysis-centre-software": {
-  "date": "2026-11-16",
-  "hash": "b1c7dc38be7b"
+  "date": "2026-12-25",
+  "hash": "a3444eac440d"
  },
  "digital-health-india": {
-  "date": "2026-11-16",
-  "hash": "943e940f7a91"
+  "date": "2026-12-25",
+  "hash": "a73d9679b727"
  },
  "doctor-appointment-booking": {
-  "date": "2026-11-16",
-  "hash": "e727d53eb26e"
+  "date": "2026-12-25",
+  "hash": "77c96743eaf9"
  },
  "emergency-department-software": {
-  "date": "2026-11-16",
-  "hash": "bbdea748fcf7"
+  "date": "2026-12-25",
+  "hash": "bc5a583ac9f2"
  },
  "eye-hospital-software": {
-  "date": "2026-11-16",
-  "hash": "fb86f4190c86"
+  "date": "2026-12-25",
+  "hash": "551db3368aab"
  },
  "family-health-app": {
-  "date": "2026-11-16",
-  "hash": "8d9264d0b0f1"
+  "date": "2026-12-25",
+  "hash": "221513abdd71"
  },
  "faq": {
-  "date": "2026-11-16",
-  "hash": "7d5995b0af5c"
+  "date": "2026-12-25",
+  "hash": "a993091d1108"
  },
  "future-of-healthcare": {
-  "date": "2026-11-16",
-  "hash": "c64b7cecc6a5"
+  "date": "2026-12-25",
+  "hash": "b703e537c7c8"
  },
  "glossary": {
-  "date": "2026-11-16",
-  "hash": "ed0302ac0c42"
+  "date": "2026-12-25",
+  "hash": "69fa23a8314c"
  },
  "guides": {
-  "date": "2026-11-16",
-  "hash": "37289b0cec1e"
+  "date": "2026-12-25",
+  "hash": "4dc04458e89c"
  },
  "guides/cloud-vs-on-premise-hospital-software": {
-  "date": "2026-11-16",
-  "hash": "8ecfb2265850"
+  "date": "2026-12-25",
+  "hash": "d02f066319a6"
  },
  "guides/emr-vs-ehr-vs-hms": {
-  "date": "2026-11-16",
-  "hash": "17051f2ffe3e"
+  "date": "2026-12-25",
+  "hash": "b7c60ad286ae"
  },
  "guides/hospital-kpis": {
-  "date": "2026-11-16",
-  "hash": "1219861cb411"
+  "date": "2026-12-25",
+  "hash": "e2f057541bb1"
  },
  "guides/hospital-management-system-features": {
-  "date": "2026-11-16",
-  "hash": "15e6676f7f3a"
+  "date": "2026-12-25",
+  "hash": "c7a06fc50700"
  },
  "guides/hospital-management-system-implementation-plan": {
-  "date": "2026-11-16",
-  "hash": "4501dbabe1c5"
+  "date": "2026-12-25",
+  "hash": "9370ba174e44"
  },
  "guides/hospital-software-vs-excel-and-paper": {
-  "date": "2026-11-16",
-  "hash": "16ca32d52408"
+  "date": "2026-12-25",
+  "hash": "fed8c2fa4f49"
  },
  "guides/how-to-choose-a-hospital-management-system": {
-  "date": "2026-11-16",
-  "hash": "24716c987b3a"
+  "date": "2026-12-25",
+  "hash": "18c85df1a97e"
  },
  "guides/how-to-organise-your-familys-medical-records": {
-  "date": "2026-11-16",
-  "hash": "7b7c2b97c8c8"
+  "date": "2026-12-25",
+  "hash": "d499bf7a3b19"
  },
  "guides/how-to-reduce-opd-waiting-time": {
-  "date": "2026-11-16",
-  "hash": "9d430b51306b"
+  "date": "2026-12-25",
+  "hash": "b1961b299e28"
  },
  "guides/how-to-remind-elderly-parents-to-take-medicines": {
-  "date": "2026-11-16",
-  "hash": "0a729ec7e042"
+  "date": "2026-12-25",
+  "hash": "1dc22109c588"
  },
  "health-app": {
-  "date": "2026-11-16",
-  "hash": "76d7093689a2"
+  "date": "2026-12-25",
+  "hash": "37c9f9666c14"
  },
  "healthcare-management": {
-  "date": "2026-11-16",
-  "hash": "ae7363e546ff"
+  "date": "2026-12-25",
+  "hash": "b762d64c28ca"
  },
  "healthcare-software": {
-  "date": "2026-11-16",
-  "hash": "575d4b53f559"
+  "date": "2026-12-25",
+  "hash": "b65cfdd3c89d"
  },
  "hi": {
-  "date": "2026-11-16",
-  "hash": "dfff687d0364"
+  "date": "2026-12-25",
+  "hash": "f68d5ff1b618"
  },
  "hi/calculators/bmi": {
-  "date": "2026-11-16",
-  "hash": "a930653de271"
+  "date": "2026-12-25",
+  "hash": "56ddd1f788ef"
  },
  "hi/calculators/bp": {
-  "date": "2026-11-16",
-  "hash": "5584f09830d5"
+  "date": "2026-12-25",
+  "hash": "44b035961ba6"
  },
  "hi/calculators/sugar-hba1c": {
-  "date": "2026-11-16",
-  "hash": "3e12d08df3cf"
+  "date": "2026-12-25",
+  "hash": "58a198093f6b"
  },
  "hi/family-health-app": {
-  "date": "2026-11-16",
-  "hash": "17660f6a2ed3"
+  "date": "2026-12-25",
+  "hash": "2621c945200d"
  },
  "hi/hospital-management-system": {
-  "date": "2026-11-16",
-  "hash": "94a5784975cc"
+  "date": "2026-12-25",
+  "hash": "86c4896a112a"
  },
  "hi/medicine-reminder-app": {
-  "date": "2026-11-16",
-  "hash": "f4795445ab8a"
+  "date": "2026-12-25",
+  "hash": "fbca75a6ad36"
  },
  "hi/personal-health-records": {
-  "date": "2026-11-16",
-  "hash": "305394158065"
+  "date": "2026-12-25",
+  "hash": "2e98525f66ac"
  },
  "hi/symptom-checker": {
-  "date": "2026-11-16",
-  "hash": "30ed46416817"
+  "date": "2026-12-25",
+  "hash": "31203a20fb04"
  },
  "hospital-analytics-software": {
-  "date": "2026-11-16",
-  "hash": "c2e245f7a868"
+  "date": "2026-12-25",
+  "hash": "bf19e3fccba1"
  },
  "hospital-billing-software": {
-  "date": "2026-11-16",
-  "hash": "316e73111532"
+  "date": "2026-12-25",
+  "hash": "c136b3eaf72b"
  },
  "hospital-management-system": {
-  "date": "2026-11-16",
-  "hash": "4baf86b22bdd"
+  "date": "2026-12-25",
+  "hash": "2c4dc2b11846"
  },
  "maternity-hospital-software": {
-  "date": "2026-11-16",
-  "hash": "2b3381bc55ad"
+  "date": "2026-12-25",
+  "hash": "ceb4ab366cb2"
  },
  "medicine-reminder-app": {
-  "date": "2026-11-16",
-  "hash": "4c0256109fe3"
+  "date": "2026-12-25",
+  "hash": "ec6e40226d99"
  },
  "multi-specialty-hospital-software": {
-  "date": "2026-11-16",
-  "hash": "3a009ff23200"
+  "date": "2026-12-25",
+  "hash": "eea74a13b8a3"
  },
  "nursing-home-software": {
-  "date": "2026-11-16",
-  "hash": "bdb3bdf82a59"
+  "date": "2026-12-25",
+  "hash": "48d0905d7081"
  },
  "opd-management-system": {
-  "date": "2026-11-16",
-  "hash": "5f957118bdaf"
+  "date": "2026-12-25",
+  "hash": "9133efac5be7"
  },
  "operation-theatre-management": {
-  "date": "2026-11-16",
-  "hash": "c6a7e6c1eba5"
+  "date": "2026-12-25",
+  "hash": "88055adda4ca"
  },
  "orthopaedic-hospital-software": {
-  "date": "2026-11-16",
-  "hash": "5a3ba60621c7"
+  "date": "2026-12-25",
+  "hash": "d825d9974268"
  },
  "personal-health-records": {
-  "date": "2026-11-16",
-  "hash": "4bba80a7961e"
+  "date": "2026-12-25",
+  "hash": "247055c52551"
  },
  "pharmacy-management-software": {
-  "date": "2026-11-16",
-  "hash": "61e5c4638fcf"
+  "date": "2026-12-25",
+  "hash": "e3106019c860"
  },
  "press": {
-  "date": "2026-11-16",
-  "hash": "919febb7ece6"
+  "date": "2026-12-25",
+  "hash": "9f3e080c4319"
  },
  "specialties": {
-  "date": "2026-11-16",
-  "hash": "db7089964941"
+  "date": "2026-12-25",
+  "hash": "69fd65d4e10c"
  },
  "symptom-checker": {
-  "date": "2026-11-16",
-  "hash": "5f0c278c2f97"
+  "date": "2026-12-25",
+  "hash": "cd0cb5fa6c53"
  }
 }

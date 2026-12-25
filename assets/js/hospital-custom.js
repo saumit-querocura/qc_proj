@@ -305,7 +305,7 @@
   function tonePick() { var on = document.querySelector("#cu-tones .cu-tone.on"); return on ? on.getAttribute("data-tone") : "auto"; }
   function typePick() { var on = document.querySelector("#cu-types button.on"); return on ? on.getAttribute("data-type") : "modern"; }
   function lobPick() { var on = document.querySelector("#cu-lobstyles button.on"); return on ? on.getAttribute("data-lobstyle") : "aurora"; }
-  var FONTS = { modern: "'Space Grotesk'", clean: "'Manrope'", classic: "'Fraunces', Georgia" };
+  var FONTS = { modern: "'Laila'", clean: "'Mukta'", classic: "'Laila', Georgia" };
 
   function contrast(hex) {
     var l = function (h) { return [1, 3, 5].map(function (i) { var c = parseInt(h.substr(i, 2), 16) / 255; return c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4); }); };

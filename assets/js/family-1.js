@@ -94,7 +94,7 @@
 
   function meCard(me, acting) {
     var name = (me.name || "You").split(" ")[0];
-    return '<div class="pot" style="--tint:#d6e9fb;animation-delay:0s" data-mid="me"><div class="pot-top"><div class="face" data-bounce>🧑</div><div><div class="nm">' + esc(name) + ' <span class="chip" style="background:rgba(16,14,42,.1);color:inherit">you</span></div><div class="rel">Your own space</div></div><span class="mood" data-mood="me">·</span></div>' +
+    return '<div class="pot" style="--tint:#d6e9fb;animation-delay:0s" data-mid="me"><div class="pot-top"><div class="face" data-bounce>🧑</div><div><div class="nm">' + esc(name) + ' <span class="chip" style="background:rgba(42,18,56,.1);color:inherit">you</span></div><div class="rel">Your own space</div></div><span class="mood" data-mood="me">·</span></div>' +
       '<div class="plant" data-plant="me"><span class="stage">🌱</span><span class="cap"><span class="skeleton"></span></span></div><div class="scoreline" data-score="me"></div>' +
       '<div class="actions"><a class="btn main" href="../dashboard/" data-home="1">' + (acting ? "Back to my space" : "Open my space") + '</a><a class="btn" href="../vitals/">💧 Water (log)</a></div></div>';
   }

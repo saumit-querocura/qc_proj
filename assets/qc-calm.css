@@ -19,14 +19,14 @@ body { background: var(--c-bg) !important; color: var(--c-ink); -webkit-font-smo
 
 /* quiet shortcuts instead of chunky chips */
 .qc-ribbon { gap: 4px 18px !important; margin: 0 0 18px !important; }
-.qc-ribbon a { background: none !important; border: 0 !important; padding: 2px 0 !important; color: var(--c-soft) !important; font: 600 13px Manrope, sans-serif !important; }
+.qc-ribbon a { background: none !important; border: 0 !important; padding: 2px 0 !important; color: var(--c-soft) !important; font: 600 13px Mukta, sans-serif !important; }
 .qc-ribbon a:hover { color: var(--c-accent) !important; transform: none !important; }
 
 /* ---- cards ---- */
 .card { background: var(--c-card) !important; border: 1px solid var(--c-hair) !important; border-radius: 22px !important; box-shadow: var(--c-shadow); padding: 26px 28px !important; margin-bottom: 18px !important; }
 .card:hover { box-shadow: var(--c-shadow) !important; }
 .card::before { display: none !important; }
-.card h2 { font-family: 'Fraunces', serif !important; font-weight: 600 !important; font-size: 21px !important; letter-spacing: -0.01em; margin: 0 0 6px !important; }
+.card h2 { font-family: 'Laila', serif !important; font-weight: 600 !important; font-size: 21px !important; letter-spacing: -0.01em; margin: 0 0 6px !important; }
 .card .card-sub, .empty-note { color: var(--c-soft) !important; }
 .card-head-row { margin-bottom: 10px !important; }
 @media (max-width: 560px) { .card { padding: 20px 18px !important; border-radius: 18px !important; } }
@@ -65,7 +65,7 @@ body { background: var(--c-bg) !important; color: var(--c-ink); -webkit-font-smo
 
 /* ---- check-in, focus, attention ---- */
 .checkin-banner, .focus-card { background: var(--c-card) !important; border: 1px solid var(--c-hair) !important; box-shadow: var(--c-shadow); border-radius: 22px !important; }
-.focus-head b { font-family: 'Fraunces', serif; font-weight: 600 !important; font-size: 18px !important; }
+.focus-head b { font-family: 'Laila', serif; font-weight: 600 !important; font-size: 18px !important; }
 .focus-ic { background: var(--c-hair2) !important; border-radius: 50% !important; width: 34px !important; height: 34px !important; font-size: 15px !important; }
 .focus-row { border-top-color: var(--c-hair) !important; border-top-style: solid !important; }
 .attn-item, .alert-row { background: none !important; border-left: 0 !important; border-bottom: 1px solid var(--c-hair2); border-radius: 0 !important; padding: 12px 0 12px 18px !important; position: relative; margin: 0 !important; }
@@ -91,7 +91,7 @@ body { background: var(--c-bg) !important; color: var(--c-ink); -webkit-font-smo
 .vt-s { font-size: 11.5px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .vt-s.ok { color: var(--c-accent); } .vt-s.warn { color: var(--c-warn); } .vt-s.bad { color: var(--c-bad); } .vt-s.muted { color: var(--c-faint); }
 .vt-v { display: flex; align-items: baseline; gap: 5px; margin-top: 2px; }
-.vt-v b { font-family: 'Fraunces', serif; font-weight: 500; font-size: 30px; letter-spacing: -0.02em; line-height: 1.1; }
+.vt-v b { font-family: 'Laila', serif; font-weight: 500; font-size: 30px; letter-spacing: -0.02em; line-height: 1.1; }
 .vt-v i { font-style: normal; font-size: 12px; color: var(--c-faint); font-weight: 600; }
 .vt.old .vt-v b { color: var(--c-faint); }
 .vt-sp { height: 30px; margin-top: auto; } .vt-sp svg { width: 100%; height: 30px; }
@@ -105,7 +105,7 @@ body { background: var(--c-bg) !important; color: var(--c-ink); -webkit-font-smo
 .read-card, .intel-card { background: var(--c-card) !important; }
 .qi-read-h { margin-bottom: 8px !important; align-items: flex-start; }
 .qi-eyebrow { color: var(--c-faint) !important; letter-spacing: 0.1em !important; font-size: 10.5px !important; }
-.qi-headline { font-family: 'Fraunces', serif !important; font-weight: 500 !important; font-size: clamp(20px, 2.4vw, 26px) !important; letter-spacing: -0.01em; line-height: 1.25 !important; color: var(--c-ink) !important; }
+.qi-headline { font-family: 'Laila', serif !important; font-weight: 500 !important; font-size: clamp(20px, 2.4vw, 26px) !important; letter-spacing: -0.01em; line-height: 1.25 !important; color: var(--c-ink) !important; }
 .qi-how { border: 0 !important; padding: 4px 0 !important; color: var(--c-soft) !important; text-decoration: underline; text-decoration-color: var(--c-hair); text-underline-offset: 4px; font-weight: 600 !important; }
 .qi-methods { background: var(--c-hair2) !important; border: 0 !important; }
 .qi-findings { gap: 0 !important; margin-top: 6px; }
@@ -127,7 +127,7 @@ body { background: var(--c-bg) !important; color: var(--c-ink); -webkit-font-smo
 /* ---- measurement cards ---- */
 .qi-mgrid { gap: 14px !important; }
 .qi-m { background: var(--c-card) !important; border: 1px solid var(--c-hair) !important; border-radius: 18px !important; padding: 18px 18px 14px !important; }
-.qi-m-h b { font-family: 'Manrope', sans-serif !important; font-size: 11px !important; font-weight: 800 !important; letter-spacing: .08em; text-transform: uppercase; color: var(--c-faint) !important; display: flex; align-items: center; gap: 8px; }
+.qi-m-h b { font-family: 'Mukta', sans-serif !important; font-size: 11px !important; font-weight: 800 !important; letter-spacing: .08em; text-transform: uppercase; color: var(--c-faint) !important; display: flex; align-items: center; gap: 8px; }
 .qi-m-h b::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--c); }
 .qi-chip { background: none !important; padding: 0 !important; font-weight: 700 !important; }
 .qi-chip.ok { color: var(--c-accent) !important; } .qi-chip.warn { color: var(--c-warn) !important; } .qi-chip.bad { color: var(--c-bad) !important; } .qi-chip.learn { color: var(--c-violet) !important; }
@@ -149,7 +149,7 @@ body { background: var(--c-bg) !important; color: var(--c-ink); -webkit-font-smo
 .qcc-grid { stroke: var(--c-hair2) !important; } .qcc-tick { fill: var(--c-faint) !important; font-weight: 600; }
 .qcc-band { fill: color-mix(in srgb, var(--c-accent) 9%, transparent) !important; } .qcc-band2 { fill: rgba(240,160,122,0.08) !important; }
 .qcc-line { stroke-width: 2 !important; } .qcc-line2 { stroke-width: 1.5 !important; opacity: .7; } .qcc-area { opacity: .05 !important; }
-.qcc-dot { stroke: var(--c-card) !important; } .qcc-tip { border-radius: 8px !important; font-family: Manrope, sans-serif; }
+.qcc-dot { stroke: var(--c-card) !important; } .qcc-tip { border-radius: 8px !important; font-family: Mukta, sans-serif; }
 .legend-mini { color: var(--c-faint) !important; font-weight: 600 !important; }
 
 /* ---- Insights lists ---- */

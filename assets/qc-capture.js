@@ -22,18 +22,18 @@
 
   var css = document.createElement("style");
   css.textContent =
-    ".qq{margin-bottom:18px;background:linear-gradient(135deg,rgba(14,143,131,.09),rgba(124,111,219,.09));border:1px solid rgba(14,143,131,.22)}" +
+    ".qq{margin-bottom:18px;background:linear-gradient(135deg,rgba(14,143,131,.09),rgba(138,92,196,.09));border:1px solid rgba(14,143,131,.22)}" +
     ".qq-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}" +
-    ".qq-btn{display:inline-flex;align-items:center;gap:8px;border:1.5px solid rgba(16,14,42,.14);background:#fff;color:#100e2a;font:800 13.5px Manrope,sans-serif;padding:11px 18px;border-radius:999px;cursor:pointer;transition:transform .15s,box-shadow .15s}" +
-    ".qq-btn:hover{transform:translateY(-2px);box-shadow:0 12px 22px -14px rgba(16,14,42,.45)}.qq-btn.live{background:#d24f28;border-color:#d24f28;color:#fff;animation:qqPulse 1.2s ease infinite}" +
+    ".qq-btn{display:inline-flex;align-items:center;gap:8px;border:1.5px solid rgba(42,18,56,.14);background:#fff;color:#2a1238;font:800 13.5px Mukta,sans-serif;padding:11px 18px;border-radius:999px;cursor:pointer;transition:transform .15s,box-shadow .15s}" +
+    ".qq-btn:hover{transform:translateY(-2px);box-shadow:0 12px 22px -14px rgba(42,18,56,.45)}.qq-btn.live{background:#d24f28;border-color:#d24f28;color:#fff;animation:qqPulse 1.2s ease infinite}" +
     "@keyframes qqPulse{50%{box-shadow:0 0 0 8px rgba(210,79,40,.18)}}" +
-    ".qq-chips{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0 4px}.qq-chip{border:1.5px solid rgba(16,14,42,.14);background:#fff;color:#100e2a;border-radius:999px;padding:6px 12px;font:700 12px Manrope,sans-serif;cursor:pointer}.qq-chip.sel{background:#0e8f83;border-color:#0e8f83;color:#fff}" +
-    ".qq-res{margin-top:14px;border-radius:16px;background:#fff;border:1px solid rgba(16,14,42,.1);padding:14px 16px;font:600 14px Manrope,sans-serif;color:#100e2a}" +
+    ".qq-chips{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0 4px}.qq-chip{border:1.5px solid rgba(42,18,56,.14);background:#fff;color:#2a1238;border-radius:999px;padding:6px 12px;font:700 12px Mukta,sans-serif;cursor:pointer}.qq-chip.sel{background:#0e8f83;border-color:#0e8f83;color:#fff}" +
+    ".qq-res{margin-top:14px;border-radius:16px;background:#fff;border:1px solid rgba(42,18,56,.1);padding:14px 16px;font:600 14px Mukta,sans-serif;color:#2a1238}" +
     ".qq-res.bad{border-color:#d24f28}.qq-vals{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.qq-val{background:rgba(14,143,131,.1);border-radius:12px;padding:7px 12px;font-weight:800}.qq-val small{font-weight:700;opacity:.65;margin-left:3px}" +
-    ".qq-note{font-size:12.5px;color:rgba(16,14,42,.6);margin-top:6px}.qq-say{font-style:italic;color:rgba(16,14,42,.65);margin-top:8px}" +
-    ".qq-type{display:flex;gap:8px;margin-top:12px}.qq-type input{flex:1;border:1.5px solid rgba(16,14,42,.14);border-radius:12px;padding:10px 12px;font:600 14px Manrope,sans-serif}" +
+    ".qq-note{font-size:12.5px;color:rgba(42,18,56,.6);margin-top:6px}.qq-say{font-style:italic;color:rgba(42,18,56,.65);margin-top:8px}" +
+    ".qq-type{display:flex;gap:8px;margin-top:12px}.qq-type input{flex:1;border:1.5px solid rgba(42,18,56,.14);border-radius:12px;padding:10px 12px;font:600 14px Mukta,sans-serif}" +
     ".qq-flash{animation:qqFlash 1.4s ease}@keyframes qqFlash{0%,60%{box-shadow:0 0 0 4px rgba(14,143,131,.45);background:rgba(14,143,131,.1)}100%{box-shadow:none}}" +
-    "html[data-theme='dark'] .qq-btn,html[data-theme='dark'] .qq-chip,html[data-theme='dark'] .qq-res,html[data-theme='dark'] .qq-type input{background:#18162e;color:#f2f0f8;border-color:rgba(255,255,255,.16)}html[data-theme='dark'] .qq-note,html[data-theme='dark'] .qq-say{color:#a9a6bd}" +
+    "html[data-theme='dark'] .qq-btn,html[data-theme='dark'] .qq-chip,html[data-theme='dark'] .qq-res,html[data-theme='dark'] .qq-type input{background:#26142f;color:#f2f0f8;border-color:rgba(255,255,255,.16)}html[data-theme='dark'] .qq-note,html[data-theme='dark'] .qq-say{color:#a9a6bd}" +
     "@media (prefers-reduced-motion:reduce){.qq-btn.live,.qq-flash{animation:none}}";
   document.head.appendChild(css);
 

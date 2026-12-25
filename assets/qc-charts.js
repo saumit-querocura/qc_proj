@@ -44,7 +44,7 @@
     y0 -= pad; y1 += pad;
     var X = function (t) { return M.l + (t - t0) / (tMax - t0) * (W - M.l - M.r); };
     var Y = function (v) { return M.t + (1 - (v - y0) / (y1 - y0)) * (H - M.t - M.b); };
-    var c = o.color || "#0e8f83", c2 = o.color2 || "#7c6fdb";
+    var c = o.color || "#0e8f83", c2 = o.color2 || "#8a5cc4";
     var s = '<svg class="qcc-svg" width="' + W + '" height="' + H + '" viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="' + esc(o.label || "chart") + '">';
     // grid and y ticks
     for (var i = 0; i <= 2; i++) {

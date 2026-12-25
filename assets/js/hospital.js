@@ -815,7 +815,7 @@
     var h = '';
     if (!active) h += '<div class="notice wait">Patient connections unlock once QueroCura has verified your organisation.</div>';
     h += '<div class="three"><div class="card"><h2>The patient gave you a code</h2><p class="sub">Patients make a one-time code in their app (Care teams). Type it here to connect straight away.</p>' +
-      '<form id="code-form" novalidate><div class="field"><label for="c-code">Patient code</label><input class="input" id="c-code" maxlength="12" autocomplete="off" placeholder="ABCD-2345" style="font:800 20px \'Space Grotesk\',sans-serif;letter-spacing:.12em;text-transform:uppercase"></div>' +
+      '<form id="code-form" novalidate><div class="field"><label for="c-code">Patient code</label><input class="input" id="c-code" maxlength="12" autocomplete="off" placeholder="ABCD-2345" style="font:800 20px \'Laila\',sans-serif;letter-spacing:.12em;text-transform:uppercase"></div>' +
       '<div class="field"><label for="c-ref">Your reference (MRN, optional)</label><input class="input" id="c-ref" maxlength="80"></div><button class="btn btn-primary" type="submit"' + (active ? "" : " disabled") + '>Connect</button><div class="msg" id="c-msg" role="status"></div></form></div>' +
       '<div class="card"><h2>Send an access request</h2><p class="sub">The patient sees it under Care teams and decides. They can narrow what you see.</p>' +
       '<form id="req-form" novalidate><div class="field"><label for="q-email">Patient\'s QueroCura e-mail</label><input class="input" id="q-email" type="email" autocomplete="off"></div>' +

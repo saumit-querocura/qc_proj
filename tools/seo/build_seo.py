@@ -185,7 +185,7 @@ def nav(root: str, lang: str, slug: str = "") -> str:
     here = lambda u: ' aria-current="page"' if u and u.rstrip("/") == slug else ""
     links = "".join('<a href="%s%s"%s%s>%s</a>' % (root, u, ' lang="hi"' if t == "हिन्दी" else ' lang="en"' if t == "English" else "", here(u), e(t)) for t, u in ui["nav"])
     mob = "".join('<a href="%s%s">%s</a>' % (root, u, e(t)) for t, u in ui["nav"] + [(ui["signin"], "login/"), (ui["start"], "register/")])
-    return ('<a class="skip" href="#main">%s</a><div class="progress" aria-hidden="true"></div><div class="aurora" aria-hidden="true"></div><header class="nav"><div class="wrap">'
+    return ('<a class="skip" href="#main">%s</a><div class="progress" aria-hidden="true"></div><header class="nav"><div class="wrap">'
             '<a class="brand" href="%s%s"><img src="%s%s" alt="" width="38" height="35"><span>Quero<b>Cura</b></span></a>'
             '<nav class="nav-links" aria-label="Main">%s</nav>'
             '<div class="nav-r"><button class="icon-btn" id="theme-btn" type="button" aria-label="%s">☾</button>'
@@ -311,17 +311,23 @@ def render(p: dict) -> str:
         body += sec(e(ui["related"]), '<div class="related">%s</div>' % "".join(
             '<a class="glow rv" href="%s%s/"><b>%s</b><span>%s</span></a>' % (root, r["slug"], e(plain(r["eyebrow"])), e(r["description"][:120].rsplit(" ", 1)[0] + "…")) for r in rel), False, "related")
     bt, bx = ui["band"][aud]
-    band = '<div class="band rv"><h2>%s</h2><p>%s</p><div class="ctas"><a class="btn btn-p" href="%s">%s</a><a class="btn btn-g" href="%s">%s</a></div></div>' % (
+    band = '<div class="band" data-wash="rose"><div class="end-heart" data-heart-end aria-hidden="true"></div><div class="last"><h2>%s</h2><p>%s</p><div class="ctas"><a class="btn btn-p" href="%s">%s</a><a class="btn btn-g" href="%s">%s</a></div></div></div>' % (
         bt, bx, href(root, p["cta"][1]), e(p["cta"][0]), href(root, p["cta2"][1]), e(p["cta2"][0]))
-    viz = visuals.pick(p)
+    pic, screen = visuals.scene(p)
+    spec, wash = visuals.specimen(p["slug"])
+    # the stream (assets/js/qc-flow.js) runs down one margin, then the other, and the page's stain changes as it goes
+    n = iter(range(999))
+    body = re.sub(r"<section ", lambda m: (lambda i: '<section data-via="%s" data-wash="%s" ' % (("left", "right")[i // 2 % 2], ("paper", "teal", "paper", "blue", "paper", "iodine", "paper", "lilac")[i % 8]))(next(n)), body)
+    # the lens stops once, beside the questions
+    body = re.sub(r'<section data-via="[a-z]+" data-wash="[a-z]+" (id="faq"[^>]*><div class="sec-h rv"><h2>.*?</h2>)', r'<section data-room data-wash="%s" \1<span class="lens faq-lens" data-spec="%s" aria-hidden="true"></span>' % (wash, spec), body, count=1)
     ld = "".join('<script type="application/ld+json">%s</script>' % json.dumps(x, ensure_ascii=False, separators=(",", ":")) for x in schema(p))
     # one tiny script before paint (the saved theme); everything else waits for the page
-    scripts = ('<script src="%sassets/js/qc-theme.js"></script>\n<script src="%sassets/js/qc-seo.js" defer></script>\n<script src="%sassets/js/qc-fx.js" defer></script>' % (root, root, root)
+    scripts = ('<script src="%sassets/js/qc-theme.js"></script>\n<script src="%sassets/js/qc-seo.js" defer></script>\n<script src="%sassets/js/qc-fx.js" defer></script>\n<script type="module" src="%sassets/js/qc-flow.js"></script>' % (root, root, root, root)
                + ('\n<script src="%sassets/js/qc-tools.js" defer></script>' % root if p.get("kind") == "tool" else ""))
     modified = dt.date.fromisoformat(p.get("_modified", TODAY))
     og = SITE + "/" + extras.og_image(ROOT, LOGO, p["slug"], plain(p["eyebrow"]), plain(p["h1"]), lang)
     return """<!doctype html>
-<html lang="{htmllang}">
+<html lang="{htmllang}" data-auto-theme>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -348,20 +354,21 @@ def render(p: dict) -> str:
 {ld}
 <link rel="icon" type="image/png" sizes="32x32" href="{root}icons/favicon-32x32.png">
 <link rel="apple-touch-icon" sizes="180x180" href="{root}icons/apple-touch-icon.png">
-<meta name="theme-color" content="#f6f5f1" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0b0a1c" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#fff7f3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#170b20" media="(prefers-color-scheme: dark)">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Laila:wght@500;600;700&family=Mukta:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{root}assets/qc-seo.css">
+<link rel="stylesheet" href="{root}assets/qc-bio.css">
 {scripts}
 </head>
-<body>
+<body class="bio seo">
 {nav}
 <main id="main">
 <div class="wrap">
 <div class="crumbs">{crumb}</div>
-<div class="hero{hasviz}">
+<div class="hero" data-body data-wash="paper">
 <div class="hero-t">
 <span class="eyebrow">{eyebrow}</span>
 <h1>{h1}</h1>
@@ -369,7 +376,8 @@ def render(p: dict) -> str:
 <div class="ctas"><a class="btn btn-p" href="{cta1u}">{cta1}</a><a class="btn btn-g" href="{cta2u}">{cta2}</a></div>
 <div class="trust">{trust}</div>
 </div>
-{viz}
+<div class="scene scene-{pic}" aria-hidden="true">{screen}</div>
+<span class="flow-from" data-heart aria-hidden="true"></span>
 </div>
 {body}
 {band}
@@ -382,7 +390,7 @@ def render(p: dict) -> str:
 </html>
 """.format(htmllang="hi-IN" if lang == "hi" else "en-IN", csp=CSP, title=e(short_title(p["title"])), desc=e(p["description"]), url=url, alts=alternates(p), og=og, site=SITE,
            ogtype="article" if p.get("kind") in ("guide", "pillar") else "website", oglocale="hi_IN" if lang == "hi" else "en_IN", ld=ld, root=root, scripts=scripts,
-           nav=nav(root, lang, p["slug"]), crumb=crumb, viz=viz, hasviz=" has-viz" if viz else "", eyebrow=e(plain(p["eyebrow"])), h1=e(p["h1"]), lead=p["lead"].replace("{root}", root),
+           nav=nav(root, lang, p["slug"]), crumb=crumb, pic=pic, screen='<div class="glass">%s</div>' % screen if screen else "", eyebrow=e(plain(p["eyebrow"])), h1=e(p["h1"]), lead=p["lead"].replace("{root}", root),
            cta1u=href(root, p["cta"][1]), cta1=e(p["cta"][0]), cta2u=href(root, p["cta2"][1]), cta2=e(p["cta2"][0]),
            trust="".join("<span>%s</span>" % t for t in ui["trust"][aud]), body=body, band=band, updated=ui["updated"],
            modified=modified.isoformat() if lang == "hi" else modified.strftime("%d %B %Y"), footer=footer(root, lang))

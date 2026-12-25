@@ -1,7 +1,7 @@
 var STORAGE_KEY = 'qc-theme';
 var root = document.documentElement;
 var SUN_ICON = '<svg width="17" height="17" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="4.2" stroke="#f2f0f8" stroke-width="1.7"/><path d="M12 3v2.2M12 18.8V21M21 12h-2.2M5.2 12H3M18.4 5.6l-1.5 1.5M7.1 16.9l-1.5 1.5M18.4 18.4l-1.5-1.5M7.1 7.1L5.6 5.6" stroke="#f2f0f8" stroke-width="1.7" stroke-linecap="round"/></svg>';
-var MOON_ICON = '<svg width="17" height="17" viewBox="0 0 24 24" fill="none"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z" stroke="#100e2a" stroke-width="1.7" stroke-linejoin="round"/></svg>';
+var MOON_ICON = '<svg width="17" height="17" viewBox="0 0 24 24" fill="none"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z" stroke="#2a1238" stroke-width="1.7" stroke-linejoin="round"/></svg>';
 function applyTheme(dark) {
   root.setAttribute('data-theme', dark ? 'dark' : 'light');
   try { localStorage.setItem(STORAGE_KEY, dark ? 'dark' : 'light'); } catch (e) {}
@@ -278,14 +278,14 @@ function renderConditionCheckin(og) {
   banner.style.display = "flex";
 }
 
-const SEV_COLORS = { emergency: "#b3182a", urgent: "#d24f28", caution: "#c98a10", watch: "#2f8fd1", reminder: "#0e8f83", info: "#6b6885" };
+const SEV_COLORS = { emergency: "#b3182a", urgent: "#d24f28", caution: "#c98a10", watch: "#2f8fd1", reminder: "#0e8f83", info: "#70597a" };
 function renderAttention(items) {
   const card = document.getElementById("qc-attention-card"), box = document.getElementById("qc-attention");
   const list = (items || []).filter(a => a.kind !== "calendar").slice(0, 4);
   if (!list.length) { card.style.display = "none"; return; }
   card.style.display = "";
   box.innerHTML = list.map(a =>
-    '<div class="attn-item" style="--ac:' + (SEV_COLORS[a.severity] || "#6b6885") + '"><div>' +
+    '<div class="attn-item" style="--ac:' + (SEV_COLORS[a.severity] || "#70597a") + '"><div>' +
       '<div class="attn-title">' + QC.esc(a.title) + '</div>' +
       (a.message ? '<div class="attn-msg">' + QC.esc(a.message) + '</div>' : '') +
       (a.href ? '<a class="attn-cta" href="' + QC.esc(a.href) + '">' + QC.esc(a.cta || "Open") + ' →</a>' : '') +
@@ -352,8 +352,8 @@ const DIR_META = {
   rising:  { arrow: "↑", color: "#c98a10" },
   falling: { arrow: "↓", color: "#2f8fd1" },
   stable:  { arrow: "→", color: "#0e8f83" },
-  single_reading: { arrow: "•", color: "rgba(16,14,42,0.4)" },
-  no_data: { arrow: "—", color: "rgba(16,14,42,0.4)" },
+  single_reading: { arrow: "•", color: "rgba(42,18,56,0.4)" },
+  no_data: { arrow: "—", color: "rgba(42,18,56,0.4)" },
 };
 
 function renderTrends(data) {
@@ -482,7 +482,7 @@ function startTipRotator() {
 }
 
 function fireConfetti() {
-  const colors = ["#0e8f83", "#7c6fdb", "#2f8fd1", "#e0a52c"];
+  const colors = ["#0e8f83", "#8a5cc4", "#2f8fd1", "#e0a52c"];
   for (let i = 0; i < 26; i++) {
     const p = document.createElement("div");
     p.className = "confetti-piece";

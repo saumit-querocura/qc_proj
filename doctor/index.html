@@ -30,15 +30,19 @@
 <link rel="icon" type="image/x-icon" href="../icons/favicon.ico">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700;800&family=Manrope:wght@400;500;600;700;800&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500;1,9..144,600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/qc-base.css?v=7b9ea421">
-<link rel="stylesheet" href="../assets/qc-hospital.css?v=4cd8f46b">
-<script src="../assets/qc-csp.js?v=15e3e6dc"></script>
+<link href="https://fonts.googleapis.com/css2?family=Laila:wght@500;600;700&family=Mukta:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/qc-base.css?v=4dbd1816">
+<link rel="stylesheet" href="../assets/qc-hospital.css?v=73f70ffb">
+<script src="../assets/qc-csp.js?v=5ab42760"></script>
+<link rel="stylesheet" href="../assets/qc-parts.css?v=808fbee2">
+<link rel="stylesheet" href="../assets/qc-bio.css?v=6fd3decb">
+<link rel="stylesheet" href="../assets/qc-bio-pro.css?v=24400a2a">
+<script type="module" src="../assets/js/qc-flow.js?v=8d29e03d"></script>
 <!-- fx:start (tools/seo/polish.py) -->
 <style>@view-transition { navigation: auto; }</style>
 <!-- fx:end -->
 </head>
-<body class="hp dr">
+<body class="flowing hp dr">
   <header class="hp-top">
     <a class="logo-wrap" href="../">
       <img src="../assets/d4f7acc01b9438e998c9e7b9676584b0.png" alt="QueroCura" width="34" height="31">
@@ -53,9 +57,8 @@
   </header>
 
   <main class="lux">
-    <section class="lx-hero">
-      <div class="lx-3d" id="hero3d" data-set="doctor" aria-hidden="true"></div>
-      <div class="lx-veil" aria-hidden="true"></div>
+    <section class="lx-hero" data-body>
+      <div class="scene scene-clinic scene-night" aria-hidden="true"><div class="glass"><div data-screen="queue"><div class="win "><div class="win-bar"><i></i><i></i><i></i><span>OPD · Dr Rao · today</span></div><div class="win-body"><div class="rows"><div class="row"><span class="av">41</span><span class="rt"><b>Asha R. · 10:20</b><small>With the doctor now</small></span><em class="tag">In room</em></div><div class="row"><span class="av v">42</span><span class="rt"><b>Imran K. · 10:40</b><small>Seen in about 10 min</small></span><em class="tag v">Next</em></div><div class="row"><span class="av a">43</span><span class="rt"><b>Meera S. · 11:00</b><small>Seen in about 25 min</small></span><em class="tag a">Waiting</em></div><div class="row"><span class="av">44</span><span class="rt"><b>Free slot · 11:20</b><small>Open to book online</small></span><em class="tag">Free</em></div></div></div></div></div><div data-screen="dashboard" hidden><div class="win "><div class="win-bar"><i></i><i></i><i></i><span>Today · your hospital</span></div><div class="win-body"><div class="kpis"><div class="kpi"><small>OPD tokens</small><b>128</b></div><div class="kpi"><small>Beds free</small><b>14</b></div><div class="kpi"><small>Avg wait</small><b>12<em> min</em></b></div></div><div class="bars"><i style="--h:38%;--i:0"></i><i style="--h:52%;--i:1"></i><i style="--h:74%;--i:2"></i><i style="--h:90%;--i:3"></i><i style="--h:66%;--i:4"></i><i style="--h:58%;--i:5"></i><i style="--h:82%;--i:6"></i><i style="--h:48%;--i:7"></i><i style="--h:30%;--i:8"></i></div><div class="rows"><div class="row"><span class="av">AR</span><span class="rt"><b>Token 41 · Dr Rao</b><small>Seen in about 10 min</small></span><em class="tag">Next</em></div><div class="row"><span class="av v">SK</span><span class="rt"><b>Token 42 · Dr Khan</b><small>Seen in about 25 min</small></span><em class="tag v">Waiting</em></div></div></div></div></div><div data-screen="invoice" hidden><div class="win "><div class="win-bar"><i></i><i></i><i></i><span>Bill · sample</span></div><div class="win-body"><div class="rows"><div class="row"><span class="av">C</span><span class="rt"><b>Consultation</b><small>Dr Rao · OPD</small></span><em class="tag">₹ 600</em></div><div class="row"><span class="av v">L</span><span class="rt"><b>Lab tests</b><small>3 tests</small></span><em class="tag v">₹ 1,450</em></div><div class="row"><span class="av a">R</span><span class="rt"><b>Room · 1 day</b><small>Ward 2 · Bed 12</small></span><em class="tag a">₹ 2,800</em></div></div><div class="total"><span>Total</span><b>₹ 4,850</b></div><div class="pays"><em class="tag">UPI</em><em class="tag v">PM-JAY</em><em class="tag a">CGHS</em><em class="tag">Cash</em></div></div></div></div><div data-screen="chart" hidden><div class="win "><div class="win-bar"><i></i><i></i><i></i><span>This month · sample</span></div><div class="win-body"><div class="kpis"><div class="kpi"><small>Bed occupancy</small><b>72<em>%</em></b></div><div class="kpi"><small>Avg wait</small><b>12<em> min</em></b></div><div class="kpi"><small>Stay</small><b>3.4<em> days</em></b></div></div><svg class="spark" viewBox="0 0 300 84" preserveAspectRatio="none"><path class="f" d="M0 64 C40 60 50 40 85 44 S140 66 170 40 S240 12 300 22 V84 H0Z"/><path d="M0 64 C40 60 50 40 85 44 S140 66 170 40 S240 12 300 22"/></svg><div class="bars"><i style="--h:44%;--i:0"></i><i style="--h:58%;--i:1"></i><i style="--h:50%;--i:2"></i><i style="--h:72%;--i:3"></i><i style="--h:86%;--i:4"></i><i style="--h:64%;--i:5"></i><i style="--h:78%;--i:6"></i><i style="--h:92%;--i:7"></i><i style="--h:70%;--i:8"></i></div></div></div></div></div></div><span class="flow-from" data-heart aria-hidden="true"></span>
       <div class="lx-wrap lx-hero-in">
         <div class="lx-copy">
           <span class="lx-eyebrow"><i></i>QueroCura for doctors</span>
@@ -65,28 +68,18 @@
             <a class="lx-btn gold" href="#start" data-dr-go="solo">I practise on my own <span aria-hidden="true">→</span></a>
             <a class="lx-btn ghost" href="#start" data-dr-go="join">I work at a clinic</a>
           </div>
+          <div class="look pro-show" role="group" aria-label="Choose what the tablet shows"><button type="button" data-show="queue" aria-pressed="true">Queue</button><button type="button" data-show="dashboard" aria-pressed="false">Today</button><button type="button" data-show="invoice" aria-pressed="false">Billing</button><button type="button" data-show="chart" aria-pressed="false">Insights</button></div>
           <ul class="lx-proof">
             <li><b>1 minute</b><span>to set your weekly hours</span></li>
             <li><b>Verified</b><span>against your medical council registration</span></li>
             <li><b>Never advice</b><span>QueroCura doesn't tell patients which medicine to take</span></li>
           </ul>
         </div>
-        <div class="lx-shapes" data-shapes aria-label="Shapes of care">
-          <span class="lx-shape-cap" data-shape-cap aria-live="polite">Your patients' readings, as trends</span>
-          <div class="lx-shape-btns">
-            <button type="button" data-shape="0" class="on" title="Heart">❤️</button>
-            <button type="button" data-shape="1" title="Brain">🧠</button>
-            <button type="button" data-shape="2" title="DNA">🧬</button>
-            <button type="button" data-shape="3" title="Capsule">💊</button>
-            <button type="button" data-shape="4" title="Clinic">✚</button>
-            <button type="button" data-shape="5" title="Connected">🌐</button>
-          </div>
-        </div>
-      </div>
+              </div>
     </section>
 
     <!-- which is you -->
-    <section class="lx-sec dr-paths" id="paths">
+    <section class="lx-sec dr-paths" id="paths" data-via="right">
       <div class="lx-wrap">
         <h2>Which is <em>you?</em></h2>
         <div class="dr-path-grid">
@@ -98,7 +91,7 @@
     </section>
 
     <!-- the forms -->
-    <section class="lx-sec dr-start" id="start">
+    <section class="lx-sec dr-start" id="start" data-via="left">
       <div class="lx-wrap">
         <div class="dr-card">
           <div class="dr-tabs" role="tablist">
@@ -169,7 +162,7 @@
     </section>
 
     <!-- what you get -->
-    <section class="lx-sec dr-tools" id="tools">
+    <section class="lx-sec dr-tools" id="tools" data-via="right">
       <div class="lx-wrap">
         <h2>Everything a doctor needs, <em>nothing you don't.</em></h2>
         <div class="dr-grid">
@@ -183,7 +176,7 @@
       </div>
     </section>
 
-    <section class="lx-sec lx-faq" id="faq">
+    <section class="lx-sec lx-faq" id="faq" data-via="left">
       <div class="lx-wrap narrow">
         <h2>Questions</h2>
         <details><summary>How do you verify me?</summary><p>We check your registration number with the council you choose. Until then you can sign in, set your hours and fees and add patients; connecting patients' QueroCura apps switches on once you're verified.</p></details>
@@ -196,8 +189,9 @@
 
   <footer class="hp-foot"><div class="hp-wrap">© 2026 QueroCura · <a href="../">Home</a> · <a href="../hospital/">For hospitals</a> · <a href="../privacy/">Privacy</a></div></footer>
 
-  <script src="../assets/qc-page.js?v=c34c97a9"></script>
+  <script src="../assets/qc-page.js?v=d5268aee"></script>
   <script type="module" src="../assets/js/hospital-hero3d.js?v=e2b27613"></script>
   <script src="../assets/js/doctor.js?v=b48ee154"></script>
+<script src="../assets/js/pro-show.js?v=5500e4b1"></script>
 </body>
 </html>

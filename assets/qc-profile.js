@@ -228,24 +228,24 @@
 
   /* ---------- styles for the new pieces ---------- */
   var css = '' +
-    '.qcp-help{font-size:12.5px;line-height:1.5;color:rgba(16,14,42,.55);margin-top:10px}' +
+    '.qcp-help{font-size:12.5px;line-height:1.5;color:rgba(42,18,56,.55);margin-top:10px}' +
     '.qcp-note{margin-top:12px;padding:10px 12px;border-radius:10px;background:rgba(210,79,40,.08);color:#9a3c1f;font-size:12.5px;line-height:1.5;font-weight:600}' +
-    '.qcp-rare{margin-top:12px;border:1.5px dashed rgba(16,14,42,.18);border-radius:14px;padding:10px 14px}' +
+    '.qcp-rare{margin-top:12px;border:1.5px dashed rgba(42,18,56,.18);border-radius:14px;padding:10px 14px}' +
     '.qcp-rare[open]{border-style:solid;border-color:rgba(210,79,40,.35);background:rgba(210,79,40,.03)}' +
     '.qcp-rare summary{cursor:pointer;font-weight:700;font-size:13.5px;list-style:none;display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}' +
-    '.qcp-rare summary::-webkit-details-marker{display:none}.qcp-rare summary span{font-weight:500;font-size:12px;color:rgba(16,14,42,.5)}' +
+    '.qcp-rare summary::-webkit-details-marker{display:none}.qcp-rare summary span{font-weight:500;font-size:12px;color:rgba(42,18,56,.5)}' +
     '.qcp-rare .pill-row{margin-top:12px}' +
-    '.qcp-search{width:100%;padding:10px 14px;border-radius:12px;border:1.5px solid rgba(16,14,42,.14);margin-bottom:12px;font:500 14px "Manrope",sans-serif;background:#fff;color:#100e2a;outline:none}' +
+    '.qcp-search{width:100%;padding:10px 14px;border-radius:12px;border:1.5px solid rgba(42,18,56,.14);margin-bottom:12px;font:500 14px "Mukta",sans-serif;background:#fff;color:#2a1238;outline:none}' +
     '.qcp-search:focus{border-color:#0e8f83;box-shadow:0 0 0 3px rgba(14,143,131,.15)}' +
     '.qcp-add{display:flex;gap:8px;margin-top:6px}.qcp-add .extra-input{margin-top:0;flex:1}' +
-    '.qcp-add-btn{flex:0 0 auto;border:none;border-radius:10px;padding:0 16px;background:#0e8f83;color:#fff;font:800 13px "Manrope",sans-serif;cursor:pointer;transition:transform .15s,background .15s}' +
+    '.qcp-add-btn{flex:0 0 auto;border:none;border-radius:10px;padding:0 16px;background:#0e8f83;color:#fff;font:800 13px "Mukta",sans-serif;cursor:pointer;transition:transform .15s,background .15s}' +
     '.qcp-add-btn:hover{background:#0b6f66;transform:translateY(-1px)}' +
     '.pill:focus-visible,.chip:focus-visible{outline:2px solid #0e8f83;outline-offset:2px}' +
     'html[data-theme="dark"] .qcp-help,html[data-theme="dark"] .qcp-rare summary span{color:#a9a6bd}' +
     'html[data-theme="dark"] .qcp-rare{border-color:rgba(255,255,255,.2)}html[data-theme="dark"] .qcp-rare[open]{border-color:rgba(240,130,100,.5);background:rgba(210,79,40,.06)}' +
     'html[data-theme="dark"] .qcp-note{background:rgba(210,79,40,.16);color:#f0a488}' +
-    'html[data-theme="dark"] .qcp-search{background:#100e2a;color:#f2f0f8;border-color:rgba(255,255,255,.16)}' +
-    'html[data-theme="dark"] .qcp-add-btn{background:#7ee0d4;color:#100e2a}';
+    'html[data-theme="dark"] .qcp-search{background:#2a1238;color:#f2f0f8;border-color:rgba(255,255,255,.16)}' +
+    'html[data-theme="dark"] .qcp-add-btn{background:#7ee0d4;color:#2a1238}';
   var st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
 })();
 

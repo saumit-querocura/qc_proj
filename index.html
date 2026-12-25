@@ -35,29 +35,29 @@
 <meta name="theme-color" content="#0e8f83">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Laila:wght@500;600;700&family=Mukta:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 /* ============ design tokens ============ */
 :root {
-  --ink: #100e2a; --ink-2: #34324a; --ink-3: #5b5875; --ink-4: #8a879c;
-  --sand: #f6f5f1; --sand-2: #ece9e1; --paper: #ffffff; --line: rgba(16,14,42,.09); --line-2: rgba(16,14,42,.16);
-  --teal: #0e8f83; --teal-2: #0b6f66; --mint: #7ee0d4; --sky: #2f8fd1; --violet: #7c6fdb; --coral: #f0765a; --amber: #e0a52c; --rose: #d24f28;
+  --ink: #2a1238; --ink-2: #48324f; --ink-3: #6a5273; --ink-4: #8c7c97;
+  --sand: #fff7f3; --sand-2: #fbe9e6; --paper: #ffffff; --line: rgba(42,18,56,.09); --line-2: rgba(42,18,56,.16);
+  --teal: #0e8f83; --teal-2: #0b6f66; --mint: #7ee0d4; --sky: #2f8fd1; --violet: #8a5cc4; --coral: #f0765a; --amber: #e0a52c; --rose: #d24f28;
   --teal-soft: #e3f4f1; --violet-soft: #ecebfb; --coral-soft: #fdece7; --amber-soft: #fbf2de; --sky-soft: #e4f1fb;
-  --night: #100e2a; --night-2: #1a1740; --night-3: #241f52;
-  --shadow-1: 0 1px 2px rgba(16,14,42,.05), 0 8px 24px -14px rgba(16,14,42,.18);
-  --shadow-2: 0 30px 60px -30px rgba(16,14,42,.35);
+  --night: #2a1238; --night-2: #3c1a4d; --night-3: #4d2360;
+  --shadow-1: 0 1px 2px rgba(42,18,56,.05), 0 8px 24px -14px rgba(42,18,56,.18);
+  --shadow-2: 0 30px 60px -30px rgba(42,18,56,.35);
   --r-lg: 28px; --r-md: 20px; --r-sm: 14px;
   --gut: clamp(16px, 4vw, 48px);
   --max: 1200px;
-  --display: 'Space Grotesk', 'Noto Sans Devanagari', system-ui, sans-serif;
-  --body: 'Manrope', 'Noto Sans Devanagari', system-ui, sans-serif;
+  --display: 'Laila', 'Noto Sans Devanagari', system-ui, sans-serif;
+  --body: 'Mukta', 'Noto Sans Devanagari', system-ui, sans-serif;
   color-scheme: light;
 }
 html[data-theme="dark"] {
   --ink: #f2f0f8; --ink-2: #d7d4e8; --ink-3: #aeaac5; --ink-4: #8a86a3;
-  --sand: #0d0c1f; --sand-2: #151330; --paper: #18162e; --line: rgba(255,255,255,.09); --line-2: rgba(255,255,255,.18);
+  --sand: #190d22; --sand-2: #211129; --paper: #26142f; --line: rgba(255,255,255,.09); --line-2: rgba(255,255,255,.18);
   --teal: #2cb3a5; --teal-2: #7ee0d4;
-  --teal-soft: rgba(14,143,131,.2); --violet-soft: rgba(124,111,219,.2); --coral-soft: rgba(240,118,90,.18); --amber-soft: rgba(224,165,44,.18); --sky-soft: rgba(47,143,209,.2);
+  --teal-soft: rgba(14,143,131,.2); --violet-soft: rgba(138,92,196,.2); --coral-soft: rgba(240,118,90,.18); --amber-soft: rgba(224,165,44,.18); --sky-soft: rgba(47,143,209,.2);
   --shadow-1: 0 1px 2px rgba(0,0,0,.3), 0 10px 30px -14px rgba(0,0,0,.6);
   --shadow-2: 0 30px 60px -30px rgba(0,0,0,.8);
   color-scheme: dark;
@@ -97,8 +97,8 @@ button { font: inherit; color: inherit; }
 .btn-primary:hover::after { transform: translateX(120%); }
 .btn-ghost { background: transparent; color: var(--ink); border-color: var(--line-2); }
 .btn-ghost:hover { background: var(--paper); color: var(--ink); border-color: var(--ink-4); }
-.btn-light { background: #fff; color: #100e2a; }
-.btn-light:hover { color: #100e2a; box-shadow: 0 18px 36px -16px rgba(0,0,0,.5); }
+.btn-light { background: #fff; color: #2a1238; }
+.btn-light:hover { color: #2a1238; box-shadow: 0 18px 36px -16px rgba(0,0,0,.5); }
 .btn-outline-light { color: #fff; border-color: rgba(255,255,255,.35); }
 .btn-outline-light:hover { color: #fff; border-color: #fff; background: rgba(255,255,255,.06); }
 .btn .arr { transition: transform .2s ease; }
@@ -145,7 +145,7 @@ html[data-theme="dark"] .theme-moon { display: none; }
 html[data-theme="dark"] .aurora i { mix-blend-mode: screen; opacity: .55; }
 .aurora i:nth-child(1) { width: 46vw; height: 46vw; left: 48%; top: 4%; background: radial-gradient(circle, rgba(14,143,131,.38), transparent 65%); }
 .aurora i:nth-child(2) { width: 38vw; height: 38vw; left: 70%; top: 30%; background: radial-gradient(circle, rgba(47,143,209,.32), transparent 65%); animation-duration: 22s; }
-.aurora i:nth-child(3) { width: 34vw; height: 34vw; left: 4%; top: 46%; background: radial-gradient(circle, rgba(124,111,219,.22), transparent 65%); animation-duration: 26s; }
+.aurora i:nth-child(3) { width: 34vw; height: 34vw; left: 4%; top: 46%; background: radial-gradient(circle, rgba(138,92,196,.22), transparent 65%); animation-duration: 26s; }
 @keyframes drift { from { transform: translate3d(0,0,0) scale(1); } to { transform: translate3d(-6%, 5%, 0) scale(1.12); } }
 .hero-glow { position: absolute; inset: 0; pointer-events: none; z-index: 0; background: radial-gradient(520px circle at var(--mx, 70%) var(--my, 30%), rgba(14,143,131,.13), transparent 60%); transition: background .1s linear; }
 .grid-bg { position: absolute; inset: 0; z-index: 0; pointer-events: none; background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px); background-size: 56px 56px; mask-image: radial-gradient(ellipse 70% 60% at 70% 30%, #000 20%, transparent 75%); -webkit-mask-image: radial-gradient(ellipse 70% 60% at 70% 30%, #000 20%, transparent 75%); opacity: .7; }
@@ -164,11 +164,11 @@ html[data-theme="dark"] .aurora i { mix-blend-mode: screen; opacity: .55; }
 
 /* hero stage: a phone running a symptom check, with floating cards */
 .stage { position: relative; height: 600px; perspective: 1400px; }
-.phone { position: absolute; left: 50%; top: 50%; width: 300px; height: 590px; margin: -295px 0 0 -150px; border-radius: 44px; background: #0b0a1c; padding: 11px; box-shadow: 0 50px 90px -40px rgba(16,14,42,.6), 0 0 0 1.5px rgba(255,255,255,.06) inset; transform: rotateY(-9deg) rotateX(4deg); transform-style: preserve-3d; transition: transform .3s ease-out; }
-.phone-screen { position: relative; width: 100%; height: 100%; border-radius: 34px; overflow: hidden; background: linear-gradient(180deg, #f7f6f2, #eef7f5); display: flex; flex-direction: column; color: #100e2a; }
-html[data-theme="dark"] .phone-screen { background: linear-gradient(180deg, #1b1934, #141229); color: #f2f0f8; }
-.notch { position: absolute; left: 50%; top: 9px; width: 92px; height: 26px; margin-left: -46px; border-radius: 20px; background: #0b0a1c; z-index: 3; }
-.ph-head { padding: 46px 18px 12px; display: flex; align-items: center; gap: 10px; border-bottom: 1px solid rgba(16,14,42,.07); }
+.phone { position: absolute; left: 50%; top: 50%; width: 300px; height: 590px; margin: -295px 0 0 -150px; border-radius: 44px; background: #170b20; padding: 11px; box-shadow: 0 50px 90px -40px rgba(42,18,56,.6), 0 0 0 1.5px rgba(255,255,255,.06) inset; transform: rotateY(-9deg) rotateX(4deg); transform-style: preserve-3d; transition: transform .3s ease-out; }
+.phone-screen { position: relative; width: 100%; height: 100%; border-radius: 34px; overflow: hidden; background: linear-gradient(180deg, #f7f6f2, #eef7f5); display: flex; flex-direction: column; color: #2a1238; }
+html[data-theme="dark"] .phone-screen { background: linear-gradient(180deg, #2b1836, #23112e); color: #f2f0f8; }
+.notch { position: absolute; left: 50%; top: 9px; width: 92px; height: 26px; margin-left: -46px; border-radius: 20px; background: #170b20; z-index: 3; }
+.ph-head { padding: 46px 18px 12px; display: flex; align-items: center; gap: 10px; border-bottom: 1px solid rgba(42,18,56,.07); }
 html[data-theme="dark"] .ph-head { border-color: rgba(255,255,255,.08); }
 .ph-ava { width: 34px; height: 34px; border-radius: 50%; background: linear-gradient(135deg, #0e8f83, #2f8fd1); display: grid; place-items: center; color: #fff; font: 800 14px/1 var(--display); flex: 0 0 auto; }
 .ph-title { font: 800 14px/1.2 var(--body); }
@@ -177,29 +177,29 @@ html[data-theme="dark"] .ph-head { border-color: rgba(255,255,255,.08); }
 .chat { flex: 1; padding: 14px 14px 10px; display: flex; flex-direction: column; gap: 9px; overflow: hidden; justify-content: flex-end; }
 .msg { max-width: 84%; padding: 10px 13px; border-radius: 16px; font: 600 12.8px/1.45 var(--body); opacity: 0; transform: translateY(8px) scale(.98); transition: opacity .35s ease, transform .35s ease; }
 .msg.in { opacity: 1; transform: none; }
-.msg.cura { background: #fff; border: 1px solid rgba(16,14,42,.07); border-bottom-left-radius: 5px; align-self: flex-start; box-shadow: 0 6px 14px -10px rgba(16,14,42,.3); }
-html[data-theme="dark"] .msg.cura { background: #23203f; border-color: rgba(255,255,255,.07); }
+.msg.cura { background: #fff; border: 1px solid rgba(42,18,56,.07); border-bottom-left-radius: 5px; align-self: flex-start; box-shadow: 0 6px 14px -10px rgba(42,18,56,.3); }
+html[data-theme="dark"] .msg.cura { background: #3a2145; border-color: rgba(255,255,255,.07); }
 .msg.me { background: #0e8f83; color: #fff; border-bottom-right-radius: 5px; align-self: flex-end; }
 .msg.typing { display: inline-flex; gap: 4px; padding: 12px 14px; }
-.msg.typing i { width: 6px; height: 6px; border-radius: 50%; background: #8a879c; animation: blink 1.2s infinite; }
+.msg.typing i { width: 6px; height: 6px; border-radius: 50%; background: #8c7c97; animation: blink 1.2s infinite; }
 .msg.typing i:nth-child(2) { animation-delay: .2s; } .msg.typing i:nth-child(3) { animation-delay: .4s; }
 @keyframes blink { 0%, 80%, 100% { opacity: .25; } 40% { opacity: 1; } }
 .msg.result { max-width: 100%; align-self: stretch; background: #fff; border: 1.5px solid rgba(14,143,131,.35); padding: 12px; }
-html[data-theme="dark"] .msg.result { background: #23203f; }
+html[data-theme="dark"] .msg.result { background: #3a2145; }
 .res-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
 .res-tag { font: 800 10.5px/1 var(--body); letter-spacing: .06em; color: #8a5f0a; background: #fbf2de; padding: 5px 8px; border-radius: 999px; }
 .res-name { font: 800 13.5px/1.3 var(--body); margin-bottom: 6px; }
-.res-bar { height: 6px; border-radius: 6px; background: rgba(16,14,42,.08); overflow: hidden; margin-bottom: 8px; }
+.res-bar { height: 6px; border-radius: 6px; background: rgba(42,18,56,.08); overflow: hidden; margin-bottom: 8px; }
 .res-bar i { display: block; height: 100%; width: 0; border-radius: 6px; background: linear-gradient(90deg, #0e8f83, #2f8fd1); transition: width 1.2s cubic-bezier(.2,.8,.2,1); }
-.res-line { font: 600 11.5px/1.45 var(--body); color: #5b5875; display: flex; gap: 6px; }
+.res-line { font: 600 11.5px/1.45 var(--body); color: #6a5273; display: flex; gap: 6px; }
 html[data-theme="dark"] .res-line { color: #aeaac5; }
 .chips { display: flex; flex-wrap: wrap; gap: 6px; padding: 0 14px 14px; min-height: 44px; }
-.chip { font: 700 11.5px/1 var(--body); padding: 8px 11px; border-radius: 999px; background: #fff; border: 1.5px solid rgba(16,14,42,.12); opacity: 0; transform: translateY(6px); transition: all .3s ease; }
-html[data-theme="dark"] .chip { background: #23203f; border-color: rgba(255,255,255,.14); }
+.chip { font: 700 11.5px/1 var(--body); padding: 8px 11px; border-radius: 999px; background: #fff; border: 1.5px solid rgba(42,18,56,.12); opacity: 0; transform: translateY(6px); transition: all .3s ease; }
+html[data-theme="dark"] .chip { background: #3a2145; border-color: rgba(255,255,255,.14); }
 .chip.in { opacity: 1; transform: none; }
 .chip.pick { background: #0e8f83; border-color: #0e8f83; color: #fff; transform: scale(.94); }
-.ph-input { margin: 0 12px 14px; border-radius: 999px; background: #fff; border: 1px solid rgba(16,14,42,.1); padding: 11px 14px; font: 600 12px/1 var(--body); color: #8a879c; display: flex; justify-content: space-between; }
-html[data-theme="dark"] .ph-input { background: #23203f; border-color: rgba(255,255,255,.1); }
+.ph-input { margin: 0 12px 14px; border-radius: 999px; background: #fff; border: 1px solid rgba(42,18,56,.1); padding: 11px 14px; font: 600 12px/1 var(--body); color: #8c7c97; display: flex; justify-content: space-between; }
+html[data-theme="dark"] .ph-input { background: #3a2145; border-color: rgba(255,255,255,.1); }
 
 .float { position: absolute; z-index: 2; background: var(--paper); border: 1px solid var(--line); border-radius: 20px; box-shadow: var(--shadow-2); padding: 14px 16px; transition: transform .3s ease-out; }
 .f-score { left: -9%; top: 6%; width: 186px; display: flex; gap: 12px; align-items: center; animation: bob 6s ease-in-out infinite; }
@@ -242,7 +242,7 @@ html[data-theme="dark"] .ph-input { background: #23203f; border-color: rgba(255,
 .sticky-cta { position: fixed; left: 0; right: 0; bottom: 0; z-index: 90; display: none; align-items: center; gap: 10px;
   padding: 10px 14px calc(10px + env(safe-area-inset-bottom)); background: color-mix(in srgb, var(--paper) 90%, transparent);
   backdrop-filter: blur(16px) saturate(1.3); border-top: 1px solid var(--line);
-  box-shadow: 0 -12px 34px -24px rgba(16,14,42,.55); transform: translateY(110%); transition: transform .32s cubic-bezier(.2,.9,.25,1); }
+  box-shadow: 0 -12px 34px -24px rgba(42,18,56,.55); transform: translateY(110%); transition: transform .32s cubic-bezier(.2,.9,.25,1); }
 .sticky-cta.show { transform: none; }
 .sticky-cta .btn { flex: 1 1 auto; justify-content: center; min-height: 46px; }
 .sticky-cta .sc-alt { flex: 0 0 auto; font: 700 12px/1.2 var(--body); color: var(--ink-3); text-decoration: none;
@@ -327,7 +327,7 @@ html[data-theme="dark"] .badge.new { color: #ffb19d; }
 .card h3 { font-size: 21px; margin-bottom: 8px; }
 .card p { font-size: 15px; color: var(--ink-3); }
 .card .viz { margin-top: auto; padding-top: 20px; }
-.c-a { grid-column: span 3; grid-row: span 2; background: linear-gradient(165deg, #0f3d3a, #100e2a 70%); border-color: transparent; color: #fff; }
+.c-a { grid-column: span 3; grid-row: span 2; background: linear-gradient(165deg, #0f3d3a, #2a1238 70%); border-color: transparent; color: #fff; }
 .c-a h3, .c-a .badge { color: #fff; }
 .c-a p { color: #c8e7e2; }
 .c-a .badge { background: rgba(126,224,212,.18); color: var(--mint); }
@@ -467,13 +467,13 @@ html.calm .fp path { stroke-dashoffset: 0; }
 .vals b { display: block; font: 800 15.5px/1.3 var(--body); margin-bottom: 6px; }
 .vals span { font-size: 14.5px; color: var(--ink-3); }
 .team { display: flex; gap: 26px; justify-content: center; flex-wrap: wrap; padding-top: 20px; }
-.tm { width: 230px; background: #fff; padding: 11px 11px 24px; border-radius: 8px; box-shadow: 0 26px 46px -24px rgba(16,14,42,.45); transition: transform .35s cubic-bezier(.2,.8,.2,1.2); }
+.tm { width: 230px; background: #fff; padding: 11px 11px 24px; border-radius: 8px; box-shadow: 0 26px 46px -24px rgba(42,18,56,.45); transition: transform .35s cubic-bezier(.2,.8,.2,1.2); }
 .tm:nth-child(1) { transform: rotate(-4deg); } .tm:nth-child(2) { transform: rotate(3deg) translateY(40px); }
 .tm:hover { transform: rotate(0) translateY(-8px); }
 .tm .ph { aspect-ratio: 1; overflow: hidden; border-radius: 4px; }
 .tm img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s ease; }
 .tm:hover img { transform: scale(1.08); }
-.tm .nm { text-align: center; margin-top: 16px; font: 700 18px/1.2 var(--display); color: #100e2a; }
+.tm .nm { text-align: center; margin-top: 16px; font: 700 18px/1.2 var(--display); color: #2a1238; }
 .tm .rl { text-align: center; font: 600 13px/1.3 var(--body); color: #6b6b6b; margin-top: 4px; }
 @media (max-width: 900px) { .about { grid-template-columns: 1fr; } }
 @media (max-width: 520px) { .vals { grid-template-columns: 1fr; } .tm:nth-child(2) { transform: rotate(3deg); } }
@@ -481,24 +481,24 @@ html.calm .fp path { stroke-dashoffset: 0; }
 /* ============ hospitals ============ */
 /* the door to the hospital portal: in the nav and under the hero */
 .nav-hosp { display: inline-flex; align-items: center; gap: 7px; white-space: nowrap; padding: 9px 14px; border-radius: 999px; font: 700 14px/1 var(--body);
-  color: #1d1856; background: #eeecfb; border: 1px solid #d9d5f5; transition: background .2s ease, transform .2s ease; }
-.nav-hosp:hover { background: #e2defa; color: #100e2a; transform: translateY(-1px); }
+  color: #3c1a4d; background: #eeecfb; border: 1px solid #d9d5f5; transition: background .2s ease, transform .2s ease; }
+.nav-hosp:hover { background: #e2defa; color: #2a1238; transform: translateY(-1px); }
 html[data-theme="dark"] .nav-hosp { color: #e9e7f5; background: rgba(140,128,240,.14); border-color: rgba(140,128,240,.32); }
 @media (max-width: 1180px) and (min-width: 1081px) { .nav-hosp .nh-l { display: none; } }
 @media (max-width: 720px) { .nav-hosp { display: none; } }
-.m-hosp { margin-top: 10px; background: #1d1856; color: #fff; }
+.m-hosp { margin-top: 10px; background: #3c1a4d; color: #fff; }
 .hosp-door { display: flex; align-items: center; gap: 14px; margin-top: 26px; max-width: 560px; padding: 14px 18px; border-radius: 20px; text-decoration: none;
-  background: linear-gradient(150deg, #100e2a, #1d1856); color: #e9e7f5; box-shadow: 0 18px 40px -22px rgba(16,14,42,.8); transition: transform .25s ease, box-shadow .25s ease; }
-.hosp-door:hover { transform: translateY(-2px); box-shadow: 0 24px 46px -22px rgba(16,14,42,.9); color: #fff; }
+  background: linear-gradient(150deg, #2a1238, #3c1a4d); color: #e9e7f5; box-shadow: 0 18px 40px -22px rgba(42,18,56,.8); transition: transform .25s ease, box-shadow .25s ease; }
+.hosp-door:hover { transform: translateY(-2px); box-shadow: 0 24px 46px -22px rgba(42,18,56,.9); color: #fff; }
 .hosp-door .hd-ic { flex: none; width: 44px; height: 44px; border-radius: 14px; display: grid; place-items: center; font-size: 22px; background: rgba(255,255,255,.1); }
 .hosp-door .hd-t { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
 .hosp-door b { color: #fff; font: 800 15.5px/1.25 var(--body); }
 .hosp-door small { color: #c8c6de; font: 500 13px/1.45 var(--body); }
-.hosp-door .hd-go { margin-left: auto; flex: none; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: #fff; color: #1d1856; font-weight: 800; transition: transform .25s ease; }
+.hosp-door .hd-go { margin-left: auto; flex: none; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: #fff; color: #3c1a4d; font-weight: 800; transition: transform .25s ease; }
 .hosp-door:hover .hd-go { transform: translateX(3px); }
 .doc-door { margin-top: 10px; background: linear-gradient(150deg, #0b3b3a, #0e6f72); } .doc-door .hd-go { color: #0b3b3a; }
 .m-doc { background: #0e6f72; }
-.hosp { border-radius: 36px; background: linear-gradient(150deg, #100e2a, #1d1856); color: #e9e7f5; padding: clamp(32px, 6vw, 72px); position: relative; overflow: hidden; }
+.hosp { border-radius: 36px; background: linear-gradient(150deg, #2a1238, #3c1a4d); color: #e9e7f5; padding: clamp(32px, 6vw, 72px); position: relative; overflow: hidden; }
 .hosp::before { content: ""; position: absolute; width: 520px; height: 520px; right: -160px; top: -200px; border-radius: 50%; background: radial-gradient(circle, rgba(14,143,131,.45), transparent 70%); filter: blur(20px); }
 .hosp > * { position: relative; }
 .hosp h2 { color: #fff; max-width: 760px; }
@@ -522,7 +522,7 @@ html[data-theme="dark"] .nav-hosp { color: #e9e7f5; background: rgba(140,128,240
 .faq .ans { padding: 0 24px 22px; font-size: 15.5px; color: var(--ink-3); line-height: 1.65; }
 
 /* ============ final cta + footer ============ */
-.final { border-radius: 40px; padding: clamp(40px, 8vw, 96px) clamp(24px, 6vw, 72px); text-align: center; position: relative; overflow: hidden; background: linear-gradient(135deg, #0e8f83, #2f8fd1 55%, #7c6fdb); color: #fff; }
+.final { border-radius: 40px; padding: clamp(40px, 8vw, 96px) clamp(24px, 6vw, 72px); text-align: center; position: relative; overflow: hidden; background: linear-gradient(135deg, #0e8f83, #2f8fd1 55%, #8a5cc4); color: #fff; }
 .final::before { content: ""; position: absolute; inset: 0; background-image: radial-gradient(rgba(255,255,255,.18) 1px, transparent 1px); background-size: 26px 26px; mask-image: radial-gradient(ellipse at center, #000 10%, transparent 70%); -webkit-mask-image: radial-gradient(ellipse at center, #000 10%, transparent 70%); }
 .final > * { position: relative; }
 .final h2 { color: #fff; font-size: clamp(32px, 5.6vw, 62px); max-width: 860px; margin: 0 auto 18px; }
@@ -588,11 +588,11 @@ html[data-lang="hi"] .h-xl { letter-spacing: -0.01em; line-height: 1.2; }
 /* ============ your body, in 3D ============ */
 .b3 { position: relative; overflow: hidden; min-height: min(92vh, 860px); display: flex; align-items: center; color: #f6f1e7; isolation: isolate;
   background: radial-gradient(1100px 620px at 74% 45%, rgba(79,216,198,.15), transparent 60%), radial-gradient(800px 520px at 70% 90%, rgba(255,107,138,.12), transparent 60%),
-  radial-gradient(700px 500px at 8% 0%, rgba(143,134,240,.16), transparent 60%), linear-gradient(170deg, #15133a 0%, #0b0a1f 72%); }
+  radial-gradient(700px 500px at 8% 0%, rgba(143,134,240,.16), transparent 60%), linear-gradient(170deg, #2f1540 0%, #1d0c28 72%); }
 .b3-stage { position: absolute; inset: 0; z-index: 0; opacity: 0; transition: opacity 1.6s ease; } .b3-stage.on { opacity: 1; }
 .b3-stage canvas { display: block; width: 100% !important; height: 100% !important; }
-.b3-veil { position: absolute; inset: 0; z-index: 0; pointer-events: none; background: linear-gradient(90deg, rgba(11,10,31,.85) 0%, rgba(11,10,31,.4) 42%, transparent 66%), linear-gradient(0deg, #0b0a1f 0%, transparent 18%), linear-gradient(180deg, #0b0a1f 0%, transparent 14%); }
-@media (max-width: 860px) { .b3-veil { background: linear-gradient(0deg, #0b0a1f 6%, rgba(11,10,31,.8) 52%, rgba(11,10,31,.25) 100%); } .b3 { align-items: flex-end; padding-top: 46vh; } }
+.b3-veil { position: absolute; inset: 0; z-index: 0; pointer-events: none; background: linear-gradient(90deg, rgba(29,12,40,.85) 0%, rgba(29,12,40,.4) 42%, transparent 66%), linear-gradient(0deg, #1d0c28 0%, transparent 18%), linear-gradient(180deg, #1d0c28 0%, transparent 14%); }
+@media (max-width: 860px) { .b3-veil { background: linear-gradient(0deg, #1d0c28 6%, rgba(29,12,40,.8) 52%, rgba(29,12,40,.25) 100%); } .b3 { align-items: flex-end; padding-top: 46vh; } }
 .b3-in { position: relative; z-index: 1; width: 100%; padding-top: clamp(60px, 9vw, 110px); padding-bottom: clamp(60px, 9vw, 110px); }
 .b3-copy { max-width: 600px; }
 .b3-eyebrow { display: inline-flex; align-items: center; gap: 10px; font: 800 12px/1 var(--body); letter-spacing: .14em; text-transform: uppercase; color: #e3c88f; margin-bottom: 20px; }
@@ -608,24 +608,23 @@ html[data-lang="hi"] .h-xl { letter-spacing: -0.01em; line-height: 1.2; }
 .b3-dock button.on { background: linear-gradient(135deg, rgba(240,220,174,.28), rgba(201,169,106,.14)); border-color: #e3c88f; box-shadow: 0 0 0 1px rgba(227,200,143,.35), 0 12px 30px -16px rgba(227,200,143,.9); }
 .b3-dock button span { font-size: 16px; }
 .b3-cta { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
-.b3-btn { display: inline-flex; align-items: center; gap: 10px; padding: 15px 28px; border-radius: 999px; font: 800 15px/1 var(--body); color: #1a1530; text-decoration: none;
+.b3-btn { display: inline-flex; align-items: center; gap: 10px; padding: 15px 28px; border-radius: 999px; font: 800 15px/1 var(--body); color: #2a1238; text-decoration: none;
   background: linear-gradient(135deg, #f0dcae 0%, #e3c88f 45%, #c9a96a 100%); box-shadow: 0 18px 40px -18px rgba(227,200,143,.9), inset 0 1px 0 rgba(255,255,255,.5); transition: transform .25s ease; }
-.b3-btn:hover { transform: translateY(-2px); color: #1a1530; }
+.b3-btn:hover { transform: translateY(-2px); color: #2a1238; }
 .b3-hint { font: 600 12.5px/1.4 var(--body); color: #8f8bb0; }
 @media (prefers-reduced-motion: reduce) { .b3-cap.swap { animation: none; } }
 </style>
+<link rel="stylesheet" href="assets/qc-bio.css?v=6fd3decb"><link rel="stylesheet" href="assets/qc-home.css?v=39ecc155">
 <script src="assets/js/home-0.js?v=c8ffd1a2"></script>
-<script src="assets/qc-csp.js?v=15e3e6dc"></script>
-<script src="assets/qc-i18n.js?v=fb8e7449"></script>
+<script src="assets/qc-csp.js?v=5ab42760"></script>
+<script src="assets/qc-i18n.js?v=77fa0d89"></script>
 <!-- fx:start (tools/seo/polish.py) -->
 <style>@view-transition { navigation: auto; }</style>
 <!-- fx:end -->
 </head>
-<body>
+<body class="bio">
 <div id="progress" aria-hidden="true"></div>
 <a class="sr-only" href="#main">Skip to content</a>
-
-<div class="announce"><span class="pill">NEW</span>Send your doctor a one-page brief before your visit, with a QR code and PIN. <a href="#brief">See how →</a></div>
 
 <!-- NAV -->
 <header class="nav" id="nav">
@@ -636,7 +635,8 @@ html[data-lang="hi"] .h-xl { letter-spacing: -0.01em; line-height: 1.2; }
     </a>
     <nav class="nav-links" aria-label="Main">
       <a href="#how">How it works</a>
-      <a href="#platform">Platform</a>
+      <a href="#readings">Readings</a>
+      <a href="#family">Family</a>
       <a href="#emergency">Emergency</a>
       <a href="#privacy">Privacy</a>
       <a href="blog/" class="opt">Blog</a>
@@ -647,7 +647,7 @@ html[data-lang="hi"] .h-xl { letter-spacing: -0.01em; line-height: 1.2; }
         <svg class="theme-moon" viewBox="0 0 24 24" fill="none"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
         <svg class="theme-sun" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="4.2" stroke="currentColor" stroke-width="1.8"/><path d="M12 3v2.2M12 18.8V21M21 12h-2.2M5.2 12H3M18.4 5.6l-1.5 1.5M7.1 16.9l-1.5 1.5M18.4 18.4l-1.5-1.5M7.1 7.1L5.6 5.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
       </button>
-      <a href="hospital/setup/" class="nav-hosp" id="nav-hosp"><span aria-hidden="true">🏥</span> Hospitals<span class="nh-l">&nbsp;&amp; clinics</span></a>
+      <a href="hospital/setup/" class="nav-hosp" id="nav-hosp">Hospitals<span class="nh-l">&nbsp;&amp; clinics</span></a>
       <a href="login/" class="signin" id="nav-signin">Sign in</a>
       <a href="register/" class="btn btn-primary btn-sm nav-cta" id="nav-cta">Get started free</a>
       <button class="icon-btn burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mnav">
@@ -664,7 +664,7 @@ html[data-lang="hi"] .h-xl { letter-spacing: -0.01em; line-height: 1.2; }
   </div>
   <nav aria-label="Mobile">
     <a href="#how">How it works</a>
-    <a href="#platform">Platform</a>
+    <a href="#readings">Readings</a>
     <a href="#brief">Doctor brief</a>
     <a href="#emergency">Emergency</a>
     <a href="#privacy">Privacy</a>
@@ -674,44 +674,51 @@ html[data-lang="hi"] .h-xl { letter-spacing: -0.01em; line-height: 1.2; }
   </nav>
   <a href="register/" class="btn btn-primary" id="m-cta">Get started free</a>
   <a href="login/" class="btn btn-ghost" id="m-signin">Sign in</a>
-  <a href="hospital/setup/" class="btn m-hosp"><span aria-hidden="true">🏥</span> Hospital or clinic portal</a>
-  <a href="doctor/" class="btn m-hosp m-doc"><span aria-hidden="true">🩺</span> For doctors</a>
+  <a href="hospital/setup/" class="btn m-hosp">Hospital or clinic portal</a>
+  <a href="doctor/" class="btn m-hosp m-doc">For doctors</a>
 </div>
 
 <main id="main">
 
-<!-- HERO -->
-<section class="hero" id="hero">
-  <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
-  <div class="grid-bg" aria-hidden="true"></div>
-  <div class="hero-glow" id="hero-glow" aria-hidden="true"></div>
-  <div class="wrap hero-in">
-    <div>
-      <div class="live-pill"><span class="dot"></span>Symptom checks, insights, CuraVault and your calendar are live</div>
-      <h1 class="h-xl">Your whole health story, <span class="grad">in one calm place.</span></h1>
-      <p class="lead">Describe how you feel in your own words. QueroCura asks the follow-up questions a doctor would, tells you how urgent it is, keeps your reports and readings together, and gets you ready for your next visit.</p>
-      <div class="cta-row">
-        <a href="register/" class="btn btn-primary" id="hero-cta">Check your symptoms free <span class="arr">→</span></a>
-        <a href="#how" class="btn btn-ghost">See how it works</a>
-      </div>
-      <a href="hospital/setup/" class="hosp-door" id="hosp-door">
-        <span class="hd-ic" aria-hidden="true">🏥</span>
-        <span class="hd-t"><b>Run a hospital or clinic?</b><small>Open the QueroCura hospital portal. A few quick questions about your size and services, and we'll plan your setup.</small></span>
-        <span class="hd-go" aria-hidden="true">→</span>
-      </a>
-      <a href="doctor/" class="hosp-door doc-door" id="doc-door">
-        <span class="hd-ic" aria-hidden="true">🩺</span>
-        <span class="hd-t"><b>Are you a doctor?</b><small>Practising on your own or with a clinic: your hours, today's patients, prescriptions, bills and practice insights.</small></span>
-        <span class="hd-go" aria-hidden="true">→</span>
-      </a>
-      <div class="trust-row">
-        <span><svg viewBox="0 0 24 24" fill="none"><path d="M5 12l4.5 4.5L19 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Free to join</span>
-        <span><svg viewBox="0 0 24 24" fill="none"><path d="M5 12l4.5 4.5L19 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>English &amp; हिन्दी</span>
-        <span><svg viewBox="0 0 24 24" fill="none"><path d="M5 12l4.5 4.5L19 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Never medicine advice</span>
-        <span><svg viewBox="0 0 24 24" fill="none"><path d="M5 12l4.5 4.5L19 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>You choose what is shared</span>
-      </div>
+<!-- the slide -->
+<section class="hero hello" id="hero" data-wash="paper" data-body>
+  <figure class="morning" role="img" aria-label="A sunlit table: two cups of chai, marigolds in a brass pot, and a phone with QueroCura open, asking how you are.">
+    <span class="steam" aria-hidden="true"><i></i><i></i><i></i></span><span class="steam two" aria-hidden="true"><i></i><i></i></span>
+    <div class="screen" id="hello-screen" aria-hidden="true">
+      <div class="scr-top"><img src="assets/d4f7acc01b9438e998c9e7b9676584b0.png" alt="" width="40" height="37"><b data-no-i18n>QueroCura</b></div>
+      <p class="say q">Hello. I'm listening.</p>
+      <p class="say me" data-me>Headache since Tuesday, and I'm not sleeping well.</p>
+      <p class="say q" data-q>That sounds tiring. Is it on one side, or both?</p>
+      <div class="opts"><span data-a>One side</span><span data-b>Both sides</span></div>
+      <div class="type">Tell me more</div>
     </div>
+  </figure>
+  <div class="wrap hello-in">
+    <h1 class="h-xl">How are you feeling today?</h1>
+    <p class="lead">Say it in your own words. QueroCura asks what a doctor would, tells you how urgent it is, and keeps your family's health together in one calm place.</p>
+    <div class="feel" id="hello-feel" role="group" aria-label="Try an example">
+      <button type="button" aria-pressed="true" data-say="head">My head hurts</button>
+      <button type="button" aria-pressed="false" data-say="sleep">I can't sleep</button>
+      <button type="button" aria-pressed="false" data-say="report">What does my report mean?</button>
+      <button type="button" aria-pressed="false" data-say="mum">I'm worried about Mum</button>
+    </div>
+    <div class="cta-row">
+      <a href="register/" class="btn btn-primary" id="hero-cta">Check your symptoms free <span class="arr">→</span></a>
+      <a href="#feel" class="btn btn-ghost">Look closer</a>
+    </div>
+    <p class="free">Free to join, in English and हिन्दी.</p>
+    <div class="doors"><a href="hospital/setup/" id="hosp-door">I run a hospital or clinic</a><a href="doctor/" id="doc-door">I'm a doctor</a></div>
+  </div>
+  <span class="flow-from" data-heart aria-hidden="true"></span>
+</section>
 
+<section class="stop" id="feel" data-wash="blue">
+  <div class="wrap two">
+    <div>
+      <span class="lens" data-spec="neurons" data-exit="left" aria-hidden="true"></span>
+      <h2 class="h-lg" style="margin-top: 40px;">It starts with a feeling.</h2>
+      <p class="lead">A dull ache behind the eyes. Three days of fever. Say it the way you would say it to family, and Cura asks the next most useful question until the picture is clear.</p>
+    </div>
     <div class="stage" id="stage" aria-label="A preview of a QueroCura symptom check" role="img">
       <div class="float f-score" data-depth="18">
         <div class="ring">
@@ -732,7 +739,7 @@ html[data-lang="hi"] .h-xl { letter-spacing: -0.01em; line-height: 1.2; }
           <div class="ph-head"><div class="ph-ava" data-no-i18n>C</div><div><div class="ph-title">Symptom check</div><div class="ph-sub">Cura is listening</div></div></div>
           <div class="chat" id="chat"></div>
           <div class="chips" id="chips"></div>
-          <div class="ph-input"><span>Describe how you feel…</span><span>🎙️</span></div>
+          <div class="ph-input"><span>Describe how you feel…</span></div>
         </div>
       </div>
       <div class="float f-cal" data-depth="22">
@@ -745,72 +752,21 @@ html[data-lang="hi"] .h-xl { letter-spacing: -0.01em; line-height: 1.2; }
   </div>
 </section>
 
-<!-- THE MARK, IN 3D -->
-<section class="qm" id="mark" aria-labelledby="qm-title">
-  <div class="wrap qm-in">
-    <div class="qm-stage">
-      <div class="qm-3d" data-qc3d-logo role="img" aria-label="The QueroCura logo as a 3D model, turning slowly"></div>
-      <img class="qm-fallback" src="assets/d4f7acc01b9438e998c9e7b9676584b0.png" alt="" loading="lazy">
+<section class="stop" id="body3d" data-wash="lilac" data-looks>
+  <div class="wrap two">
+    <div>
+      <h2 class="h-lg">Put your health under the lens.</h2>
+      <p class="lead">Your heart, your breathing, how you feel, your medicines and your records. QueroCura brings them together and finds the patterns between them.</p>
+      <div class="look" role="group" aria-label="Choose what to look at"><button type="button" data-look="dna" aria-pressed="true" data-cap="Your story: every report, visit and condition, kept in order.">Your story</button><button type="button" data-look="heart" aria-pressed="false" data-cap="Your heart: blood pressure and pulse, understood over time.">Heart</button><button type="button" data-look="lungs" aria-pressed="false" data-cap="Your breathing: oxygen levels, a cough that will not leave, how you sleep.">Lungs</button><button type="button" data-look="brain" aria-pressed="false" data-cap="How you feel: headaches, sleep and mood, in your own words.">Symptoms</button><button type="button" data-look="capsule" aria-pressed="false" data-cap="Your medicines: the ones your doctor prescribed, on time.">Medicines</button><button type="button" data-look="network" aria-pressed="false" data-cap="Your circle: family, doctors and hospitals, only the ones you choose.">Sharing</button></div>
+      <p class="look-cap" data-look-cap aria-live="polite">Your story: every report, visit and condition, kept in order.</p>
     </div>
-    <div class="qm-copy">
-      <div class="qm-eyebrow"><i></i>The QueroCura mark</div>
-      <h2 id="qm-title">Six promises, <em>one heart.</em></h2>
-      <p class="qm-lead">Every line in our logo stands for something we do for you. Tap one to see it light up.</p>
-      <ol class="qm-parts">
-        <li><button type="button" data-logo-part aria-pressed="true"><i aria-hidden="true">❤️</i><b>The heart</b><span>Care comes first, in everything we build.</span></button></li>
-        <li><button type="button" data-logo-part aria-pressed="false"><i aria-hidden="true">📈</i><b>The pulse</b><span>Your readings, understood over time, not one number at a time.</span></button></li>
-        <li><button type="button" data-logo-part aria-pressed="false"><i aria-hidden="true">🕸️</i><b>The network</b><span>Thinking that connects your symptoms, records and doctors.</span></button></li>
-        <li><button type="button" data-logo-part aria-pressed="false"><i aria-hidden="true">💬</i><b>The speech bubble</b><span>Tell us how you feel in your own words. We listen.</span></button></li>
-        <li><button type="button" data-logo-part aria-pressed="false"><i aria-hidden="true">🔌</i><b>The connector</b><span>Links you to your hospital, your family and your care team.</span></button></li>
-        <li><button type="button" data-logo-part aria-pressed="false"><i aria-hidden="true">🙂</i><b>The smile</b><span>Feeling better is the whole point.</span></button></li>
-      </ol>
-      <p class="qm-hint">Drag the logo to turn it.</p>
-    </div>
+    <div class="art"><span class="lens big" data-spec="dna" aria-hidden="true"></span></div>
   </div>
 </section>
 
-<!-- YOUR BODY, IN 3D -->
-<section class="b3" id="body3d" aria-labelledby="b3-title">
-  <div class="b3-stage" data-qc3d-hero data-set="patient" data-side="right" aria-hidden="true"></div>
-  <div class="b3-veil" aria-hidden="true"></div>
-  <div class="wrap b3-in">
-    <div class="b3-copy">
-      <div class="b3-eyebrow"><i></i>Your body, beautifully understood</div>
-      <h2 class="b3-h" id="b3-title">Everything QueroCura knows about your health, <em>brought to life.</em></h2>
-      <p class="b3-lead">Your heart, your breathing, how you feel, your medicines and your records: QueroCura brings them together, finds the patterns and keeps them yours.</p>
-      <p class="b3-cap" data-shape-cap aria-live="polite">Your heart: blood pressure and pulse, understood over time</p>
-      <div class="b3-dock" data-shapes role="group" aria-label="Choose what to look at">
-        <button type="button" data-shape="0" class="on"><span aria-hidden="true">❤️</span>Heart</button>
-        <button type="button" data-shape="1"><span aria-hidden="true">🫁</span>Lungs</button>
-        <button type="button" data-shape="2"><span aria-hidden="true">🧠</span>Symptoms</button>
-        <button type="button" data-shape="3"><span aria-hidden="true">🧬</span>Your story</button>
-        <button type="button" data-shape="4"><span aria-hidden="true">💊</span>Medicines</button>
-        <button type="button" data-shape="5"><span aria-hidden="true">🌐</span>Sharing</button>
-      </div>
-      <div class="b3-cta"><a href="register/" class="b3-btn">Start free <span aria-hidden="true">→</span></a><span class="b3-hint">Free to join · in English and हिन्दी</span></div>
-    </div>
-  </div>
-</section>
-
-<!-- MARQUEE -->
-<div class="marquee" aria-hidden="true">
-  <div class="mq-track" id="mq">
-    <span><i>🩺</i>Asks like a doctor would</span>
-    <span><i>🚦</i>Clear urgency, every time</span>
-    <span><i>💊</i>Never tells you which medicine to take</span>
-    <span><i>🔒</i>Your data, your consent</span>
-    <span><i>🇮🇳</i>English &amp; हिन्दी</span>
-    <span><i>📈</i>Trends, not just numbers</span>
-    <span><i>📅</i>Never miss a visit</span>
-    <span><i>👨‍👩‍👧</i>Care for the whole family</span>
-  </div>
-</div>
-
-<!-- FACTS + HOW -->
-<section class="sec" id="how">
+<section class="stop" id="how" data-wash="iodine" data-via="right">
   <div class="wrap">
-    <div class="center" style="max-width: 820px;">
-      <div class="eyebrow">How a check works</div>
+    <div style="max-width: 860px;">
       <h2 class="h-lg">From “I don't feel right” to a clear next step, in about two minutes.</h2>
     </div>
 
@@ -828,12 +784,12 @@ html[data-lang="hi"] .h-xl { letter-spacing: -0.01em; line-height: 1.2; }
         <div class="pane" data-pane="1">
           <div class="mock"><div class="mock-label">Question 3 of 6</div><div class="mock-text">Have you noticed any rash, or bleeding from your gums or nose?</div>
             <div class="q-opts"><span>Rash</span><span>Bleeding</span><span class="sel">Neither</span><span>Not sure</span></div>
-            <div class="why"><span>💡</span><span>Why I ask: these can be warning signs that need a doctor the same day.</span></div>
+            <div class="why"><span></span><span>Why I ask: these can be warning signs that need a doctor the same day.</span></div>
           </div>
           <div class="mock"><div class="mock-label">Confidence so far</div><div class="meter" style="color: var(--ink-3); margin-top: 0;"><i style="--w: 68%; background: var(--sand-2);"></i><b>68%</b></div></div>
         </div>
         <div class="pane" data-pane="2">
-          <div class="mock"><div class="tri"><div class="tri-badge">🟡</div><div><div class="mock-label" style="margin-bottom: 6px;">Urgency</div><div class="mock-text" style="font-weight: 800;">See a doctor within 24 hours</div></div></div><div class="lvl"><i class="on1"></i><i class="on2"></i><i></i><i></i></div></div>
+          <div class="mock"><div class="tri"><div class="tri-badge"></div><div><div class="mock-label" style="margin-bottom: 6px;">Urgency</div><div class="mock-text" style="font-weight: 800;">See a doctor within 24 hours</div></div></div><div class="lvl"><i class="on1"></i><i class="on2"></i><i></i><i></i></div></div>
           <div class="two">
             <div class="mock"><div class="mock-label">Safe at home</div><div class="li">Plenty of fluids, in small frequent sips</div><div class="li">Rest and track your temperature</div></div>
             <div class="mock"><div class="mock-label">Go now if</div><div class="li x">Bleeding, or a rash appears</div><div class="li x">Severe belly pain or vomiting</div></div>
@@ -844,129 +800,81 @@ html[data-lang="hi"] .h-xl { letter-spacing: -0.01em; line-height: 1.2; }
     </div>
 
     <div class="facts reveal">
-      <div class="fact"><b class="grad" data-count="55">55</b><span>health conditions the symptom engine knows</span></div>
-      <div class="fact"><b class="grad" data-count="130" data-suffix="+">130+</b><span>symptoms and warning signs it understands</span></div>
-      <div class="fact"><b class="grad" data-count="2">2</b><span>languages: English and हिन्दी, end to end</span></div>
-      <div class="fact"><b class="grad">0</b><span>medicine recommendations. Ever.</span></div>
+      <div class="fact"><b data-count="55">55</b><span>health conditions the symptom engine knows</span></div>
+      <div class="fact"><b data-count="130" data-suffix="+">130+</b><span>symptoms and warning signs it understands</span></div>
+      <div class="fact"><b data-count="2">2</b><span>languages: English and हिन्दी, end to end</span></div>
+      <div class="fact"><b>0</b><span>medicine recommendations. Ever.</span></div>
     </div>
   </div>
 </section>
 
-<!-- PLATFORM BENTO -->
-<section class="sec" id="platform" style="background: var(--sand-2);">
-  <div class="wrap">
-    <div class="center" style="max-width: 760px;">
-      <div class="eyebrow">One platform</div>
-      <h2 class="h-lg">Everything your health needs, <span class="grad">working together.</span></h2>
-      <p class="lead center" style="margin-top: 18px;">Every check, reading and report feeds one private record, so each part gets smarter because of the others.</p>
+<div id="platform"></div>
+<section class="stop" id="readings" data-wash="rose">
+  <div class="wrap two">
+    <div class="art"><span class="lens" data-spec="heart" aria-hidden="true"></span></div>
+    <div>
+      <h2 class="h-lg">It notices when your numbers change.</h2>
+      <p class="lead">A creeping blood pressure, a sudden weight drop, a condition that keeps coming back. Your readings are compared with your own history, and you hear about it in plain words.</p>
+      <div class="slip"><h3>Insights that notice change</h3><div class="viz"><div class="bars" id="bars"><i style="--h: 34%"></i><i style="--h: 42%"></i><i style="--h: 38%"></i><i style="--h: 50%"></i><i style="--h: 47%"></i><i style="--h: 61%"></i><i class="hi" style="--h: 78%"></i><i class="hi" style="--h: 86%"></i></div></div></div><div class="slip"><h3>One health score</h3><p>Built from your vitals, checks, conditions and lifestyle, with a plain-language reason for every point.</p><div class="viz"><div class="meter" style="color: var(--ink-3); margin-top: 0;"><span>Score</span><i style="--w: 86%; background: var(--sand-2);"></i><b style="color: var(--ink);">86</b></div></div></div>
     </div>
+  </div>
+</section>
 
-    <div class="bento">
-      <article class="card c-a reveal">
-        <div class="k"><div class="ic" style="background: rgba(126,224,212,.14);">🩺</div><span class="badge">LIVE</span></div>
-        <h3>Symptom check with a clinical interview</h3>
-        <p>Instead of a fixed checklist, Cura asks the next most useful question, the way a clinician narrows things down, and only shows a result once it is confident enough.</p>
-        <div class="viz">
-          <div class="convo">
-            <div class="b c">When did the fever start, and how high has it gone?</div>
-            <div class="b u">Three days ago, about 102°F at night</div>
-            <div class="b c">Any pain behind your eyes, or in your joints?</div>
-            <div class="b u">Yes, behind my eyes</div>
-          </div>
-          <div class="meter"><span>Certainty</span><i style="--w: 82%;"></i><b>82%</b></div>
-        </div>
-      </article>
-
-      <article class="card c-b reveal d1">
-        <div class="k"><div class="ic" style="background: var(--coral-soft);">📈</div><span class="badge">LIVE</span></div>
-        <h3>Insights that notice change</h3>
-        <p>A creeping blood pressure, a sudden weight drop, a condition that keeps coming back. Your readings are compared with your own history.</p>
-        <div class="viz"><div class="bars" id="bars"><i style="--h: 34%"></i><i style="--h: 42%"></i><i style="--h: 38%"></i><i style="--h: 50%"></i><i style="--h: 47%"></i><i style="--h: 61%"></i><i class="hi" style="--h: 78%"></i><i class="hi" style="--h: 86%"></i></div></div>
-      </article>
-
-      <article class="card c-c reveal d2">
-        <div class="k"><div class="ic" style="background: var(--sky-soft);"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3l7 3v5c0 4.6-3 7.9-7 10-4-2.1-7-5.4-7-10V6l7-3z" stroke="#2f8fd1" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="11" r="2" stroke="#2f8fd1" stroke-width="1.6"/></svg></div><span class="badge">LIVE</span></div>
-        <h3>CuraVault reads your reports</h3>
-        <p>Upload a blood test, scan report or prescription, even a handwritten one. You check what was read; it explains each value in plain language.</p>
-        <div class="viz">
+<section class="stop" id="reports" data-wash="iodine">
+  <div class="wrap two">
+    <div>
+      <h2 class="h-lg">Your reports, in words you understand.</h2>
+      <p class="lead">Upload a blood test, a scan report or a prescription, even a handwritten one. You check what CuraVault read, and it explains each value in plain language.</p>
+      <div class="slip"><h3>CuraVault reads your reports</h3><div class="viz">
           <div class="lab-row"><span>Haemoglobin</span><span class="rng"><b style="--p: 56%"></b></span><em>13.4</em></div>
           <div class="lab-row"><span>HbA1c</span><span class="rng"><b class="warn" style="--p: 84%"></b></span><em>6.1%</em></div>
           <div class="lab-row"><span>Vitamin D</span><span class="rng"><b class="warn" style="--p: 12%"></b></span><em>14</em></div>
-        </div>
-      </article>
+        </div></div><div class="slip"><h3>Bring your readings with you</h3><p>Import blood pressure, glucose, SpO₂, weight, steps and sleep from Apple Health, Google or a spreadsheet. The file is read on your device, and only the numbers that matter are sent.</p><div class="viz import"><span class="src">Apple Health</span><span class="flow"></span><span class="src" style="background: var(--teal-soft);" data-no-i18n>QueroCura</span><span class="flow"></span><span class="src">Google Fit / CSV</span></div></div>
+    </div>
+    <div class="art"><span class="lens" data-spec="blood" aria-hidden="true"></span></div>
+  </div>
+</section>
 
-      <article class="card c-d reveal">
-        <div class="k"><div class="ic" style="background: var(--amber-soft);">⏰</div><span class="badge">LIVE</span></div>
-        <h3>Medicine reminders</h3>
-        <p>Timed to the prescriptions you confirmed. It reminds; it never recommends.</p>
-        <div class="viz pills">
+<section class="stop" id="medicines" data-wash="teal">
+  <div class="wrap two">
+    <div class="art"><span class="lens" data-spec="capsule" aria-hidden="true"></span></div>
+    <div>
+      <h2 class="h-lg">Remember the evening dose.</h2>
+      <p class="lead">Reminders are timed to the prescriptions you confirmed. QueroCura reminds you; it never tells you which medicine to take.</p>
+      <div class="pairs"><div class="slip"><h3>Medicine reminders</h3><div class="viz pills">
           <div class="pill-row"><span class="tick">✓</span>Morning dose<span class="t">8:00</span></div>
           <div class="pill-row"><span class="tick wait"></span>Evening dose<span class="t">20:00</span></div>
-        </div>
-      </article>
-
-      <article class="card c-e reveal d1">
-        <div class="k"><div class="ic" style="background: var(--teal-soft);">📅</div><span class="badge">LIVE</span></div>
-        <h3>Health calendar</h3>
-        <p>Visits, tests and follow-ups with a prep checklist and reminders, exported to any calendar.</p>
-        <div class="viz mini-cal" aria-hidden="true"><span>1</span><span>2</span><span class="ev">3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span class="ev2">9</span><span>10</span><span>11</span><span>12</span><span class="ev3">13</span><span>14</span></div>
-      </article>
-
-      <article class="card c-f reveal d2">
-        <div class="k"><div class="ic" style="background: var(--violet-soft);">🎯</div><span class="badge">LIVE</span></div>
-        <h3>One health score</h3>
-        <p>Built from your vitals, checks, conditions and lifestyle, with a plain-language reason for every point.</p>
-        <div class="viz"><div class="meter" style="color: var(--ink-3); margin-top: 0;"><span>Score</span><i style="--w: 86%; background: var(--sand-2);"></i><b style="color: var(--ink);">86</b></div></div>
-      </article>
-
-      <article class="card c-g reveal">
-        <div class="k"><div class="ic" style="background: var(--teal-soft);">📲</div><span class="badge new">NEW</span></div>
-        <h3>Bring your readings with you</h3>
-        <p>Import blood pressure, glucose, SpO₂, weight, steps and sleep from Apple Health, Google or a spreadsheet. The file is read on your device, and only the numbers that matter are sent.</p>
-        <div class="viz import"><span class="src">Apple Health</span><span class="flow"></span><span class="src" style="background: var(--teal-soft);" data-no-i18n>QueroCura</span><span class="flow"></span><span class="src">Google Fit / CSV</span></div>
-      </article>
-
-      <article class="card c-h reveal d1">
-        <div class="k"><div class="ic" style="background: var(--coral-soft);">🫶</div><span class="badge">LIVE</span></div>
-        <h3>Family garden</h3>
-        <p>Look after parents and children from one account, and invite others to help.</p>
-        <div class="viz garden"><div class="plant"><span class="pot">🌻</span><small>Ma</small></div><div class="plant"><span class="pot">🌱</span><small>Aarav</small></div><div class="plant"><span class="pot">🌷</span><small>Papa</small></div></div>
-      </article>
-
-      <article class="card c-i reveal">
-        <div class="k"><div class="ic" style="background: var(--amber-soft);">📬</div><span class="badge">LIVE</span></div>
-        <h3>Your week in health</h3>
-        <p>A gentle weekly story: what went well, what moved your score, and what is coming up.</p>
-        <div class="viz pills">
-          <div class="pill-row">🎉 Readings on 6 of 7 days<span class="t">+4</span></div>
-          <div class="pill-row">📅 Dental check-up on Friday<span class="t">2d</span></div>
-        </div>
-      </article>
-
-      <article class="card c-j reveal d1" id="lang-card">
-        <div class="k"><div class="ic" style="background: var(--violet-soft);" data-no-i18n>अ</div><span class="badge new">NEW</span></div>
-        <h3>Speaks your language</h3>
-        <p>The whole app, the symptom check and its results work in Hindi too. Switch any time.</p>
-        <div class="viz lang-demo" data-no-i18n>
-          <div class="lang-tog"><b class="on" id="lt-en">English</b><b id="lt-hi">हिन्दी</b></div>
-          <div class="ln" id="lang-line">How long have you had the fever?</div>
-        </div>
-      </article>
+        </div></div><div class="slip"><h3>Visits and tests</h3><div class="viz mini-cal" aria-hidden="true"><span>1</span><span>2</span><span class="ev">3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span class="ev2">9</span><span>10</span><span>11</span><span>12</span><span class="ev3">13</span><span>14</span></div></div></div>
     </div>
   </div>
 </section>
 
-<!-- DOCTOR BRIEF SPOTLIGHT -->
-<section class="sec" id="brief">
+<section class="stop" id="family" data-wash="rose">
+  <div class="wrap two">
+    <div>
+      <h2 class="h-lg">Look after everyone, from wherever you are.</h2>
+      <p class="lead">Ma's blood pressure, Papa's check-up, the little one's fever. Care for parents and children from one account, and invite others to help.</p>
+      <div class="slip"><h3>Family garden</h3><div class="viz garden"><div class="plant"><span class="pot">🌻</span><small>Ma</small></div><div class="plant"><span class="pot">🌱</span><small>Aarav</small></div><div class="plant"><span class="pot">🌷</span><small>Papa</small></div></div></div><div class="pairs" style="margin-top:14px"><div class="slip"><h3>Your week in health</h3><div class="viz pills">
+          <div class="pill-row">Readings on 6 of 7 days<span class="t">+4</span></div>
+          <div class="pill-row">Dental check-up on Friday<span class="t">2d</span></div>
+        </div></div><div class="slip" id="lang-card"><h3>Speaks your language</h3><div class="viz lang-demo" data-no-i18n>
+          <div class="lang-tog"><b class="on" id="lt-en">English</b><b id="lt-hi">हिन्दी</b></div>
+          <div class="ln" id="lang-line">How long have you had the fever?</div>
+        </div></div></div>
+    </div>
+    <div class="art"><span class="lens" data-spec="family" aria-hidden="true"></span></div>
+  </div>
+</section>
+
+<section class="stop" id="brief" data-wash="paper" data-via="left">
   <div class="wrap spot">
     <div class="reveal">
-      <div class="eyebrow">Before your visit</div>
-      <h2 class="h-lg">Walk in and your doctor <span class="grad">already knows the story.</span></h2>
+      <h2 class="h-lg">Walk in and your doctor already knows the story.</h2>
       <p class="lead" style="margin-top: 18px;">Visit prep gathers what changed since your last visit, your readings, recent checks and the questions worth asking. Then send your doctor a one-page brief they can open before you arrive.</p>
       <div class="ticks">
-        <div><span class="i">✍️</span><span><b>In your own words</b><span>Why you are going and the three things that worry you most, right at the top.</span></span></div>
-        <div><span class="i">🔐</span><span><b>Private by design</b><span>A link and QR code that need a PIN, expire on their own, and can be switched off any time.</span></span></div>
-        <div><span class="i">👀</span><span><b>Know it was read</b><span>See when your doctor opened it, and how many times.</span></span></div>
+        <div><span><b>In your own words</b><span>Why you are going and the three things that worry you most, right at the top.</span></span></div>
+        <div><span><b>Private by design</b><span>A link and QR code that need a PIN, expire on their own, and can be switched off any time.</span></span></div>
+        <div><span><b>Know it was read</b><span>See when your doctor opened it, and how many times.</span></span></div>
       </div>
       <a href="register/" class="btn btn-primary">Prepare for your next visit <span class="arr">→</span></a>
     </div>
@@ -990,24 +898,15 @@ html[data-lang="hi"] .h-xl { letter-spacing: -0.01em; line-height: 1.2; }
   </div>
 </section>
 
-<!-- EMERGENCY GLASS DOOR -->
-<section class="sec dark" id="emergency">
+<section class="stop night" id="emergency" data-wash="lilac">
   <div class="wrap">
     <div class="egd">
       <div class="reveal">
-        <div class="scanner" id="scanner" aria-hidden="true">
-          <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
-          <svg class="fp" viewBox="0 0 100 120" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round">
-            <path d="M20 45 C 20 20, 80 20, 80 45"/><path d="M28 52 C 26 30, 74 30, 72 52 L 72 70"/><path d="M36 58 C 34 40, 66 40, 64 58 L 64 82 C 64 92, 58 100, 52 104"/><path d="M44 62 C 44 50, 56 50, 56 62 L 56 88 C 56 96, 50 102, 44 106"/><path d="M50 64 L 50 92 C 50 98, 44 104, 36 106"/><path d="M28 66 L 28 78 C 28 88, 24 96, 18 100"/><path d="M14 52 C 14 60, 14 70, 12 78"/><path d="M86 52 C 86 62, 86 72, 84 82"/>
-          </svg>
-          <span class="beam"></span>
-          <span class="match-chip">✓ Match found · emergency data shown</span>
-        </div>
+        <span class="lens" data-spec="finger" data-field="#efe6fa" aria-hidden="true"></span>
       </div>
       <div class="reveal d1">
-        <div class="eyebrow">Emergency Glass Door</div>
         <h2 class="h-lg">In an emergency, your story arrives before the paperwork.</h2>
-        <p class="lead" style="margin-top: 18px;">When you cannot speak for yourself, a care team sees what they need, verified by your fingerprint or iris, in seconds.</p>
+        <p class="lead" style="margin-top: 18px;">The Emergency Glass Door: when you cannot speak for yourself, a care team sees what they need, verified by your fingerprint or iris, in seconds.</p>
         <div style="margin-top: 22px;">
           <div class="estep"><span class="n">1</span><span><h3>Scan</h3><p>A medical professional scans the patient's fingerprint or iris — no forms, no delay.</p></span></div>
           <div class="estep"><span class="n">2</span><span><h3>Match</h3><p>The scan is matched against the patient's securely stored biometric reference.</p></span></div>
@@ -1027,30 +926,44 @@ html[data-lang="hi"] .h-xl { letter-spacing: -0.01em; line-height: 1.2; }
   </div>
 </section>
 
-<!-- PRIVACY -->
-<section class="sec" id="privacy">
-  <div class="wrap">
-    <div class="center" style="max-width: 780px;">
-      <div class="eyebrow">Privacy &amp; control</div>
-      <h2 class="h-lg">Your health data stays <span class="grad">yours.</span></h2>
-      <p class="lead center" style="margin-top: 18px;">Nothing leaves your account unless you choose to share it, and you can see and undo every share.</p>
+<section class="stop" id="privacy" data-wash="teal">
+  <div class="wrap two">
+    <div>
+      <h2 class="h-lg">A cell decides what gets in. So do you.</h2>
+      <p class="lead">Your health data stays yours. Nothing leaves your account unless you choose to share it, and you can see and undo every share.</p>
+      <div class="keep"><div><h3>Encrypted records</h3><p>Everything in CuraVault — emergency records, reports, prescriptions — is encrypted and accessible only through verification.</p></div><div><h3>Consent first</h3><p>A hospital sees nothing until you say yes, only what you pick, and only for as long as you allow.</p></div><div><h3>Links you control</h3><p>Share links need a PIN, expire on their own, have a view limit, and can be turned off in one tap.</p></div><div><h3>A log of every look</h3><p>See who opened your records, when, and from which organisation.</p></div><div><h3>Take it with you</h3><p>Download everything we hold about you in one file, whenever you like.</p></div><div><h3>Leave any time</h3><p>Delete your account and everything in it yourself, from the Privacy page, whenever you choose.</p></div></div>
     </div>
-    <div class="priv">
-      <div class="pv reveal"><div class="ic" style="background: var(--teal-soft);">🔐</div><h3>Encrypted records</h3><p>Everything in CuraVault — emergency records, reports, prescriptions — is encrypted and accessible only through verification.</p></div>
-      <div class="pv reveal d1"><div class="ic" style="background: var(--violet-soft);">🤝</div><h3>Consent first</h3><p>A hospital sees nothing until you say yes, only what you pick, and only for as long as you allow.</p></div>
-      <div class="pv reveal d2"><div class="ic" style="background: var(--amber-soft);">🔗</div><h3>Links you control</h3><p>Share links need a PIN, expire on their own, have a view limit, and can be turned off in one tap.</p></div>
-      <div class="pv reveal"><div class="ic" style="background: var(--sky-soft);">📜</div><h3>A log of every look</h3><p>See who opened your records, when, and from which organisation.</p></div>
-      <div class="pv reveal d1"><div class="ic" style="background: var(--coral-soft);">📦</div><h3>Take it with you</h3><p>Download everything we hold about you in one file, whenever you like.</p></div>
-      <div class="pv reveal d2"><div class="ic" style="background: var(--teal-soft);">🗑️</div><h3>Leave any time</h3><p>Delete your account and everything in it yourself, from the Privacy page, whenever you choose.</p></div>
+    <div class="art"><span class="lens" data-spec="cell" aria-hidden="true"></span></div>
+  </div>
+</section>
+
+<section class="qm" id="mark" data-wash="iodine" data-via="right" aria-labelledby="qm-title">
+  <div class="wrap qm-in">
+    <div class="qm-stage">
+      <div class="qm-3d" data-qc3d-logo role="img" aria-label="The QueroCura logo as a 3D model, turning slowly"></div>
+      <img class="qm-fallback" src="assets/d4f7acc01b9438e998c9e7b9676584b0.png" alt="" loading="lazy">
+    </div>
+    <div class="qm-copy">
+      
+      <h2 id="qm-title">Six promises, <em>one heart.</em></h2>
+      <p class="qm-lead">Every line in our logo stands for something we do for you. Tap one to see it light up.</p>
+      <ol class="qm-parts">
+        <li><button type="button" data-logo-part aria-pressed="true"><b>The heart</b><span>Care comes first, in everything we build.</span></button></li>
+        <li><button type="button" data-logo-part aria-pressed="false"><b>The pulse</b><span>Your readings, understood over time, not one number at a time.</span></button></li>
+        <li><button type="button" data-logo-part aria-pressed="false"><b>The network</b><span>Thinking that connects your symptoms, records and doctors.</span></button></li>
+        <li><button type="button" data-logo-part aria-pressed="false"><b>The speech bubble</b><span>Tell us how you feel in your own words. We listen.</span></button></li>
+        <li><button type="button" data-logo-part aria-pressed="false"><b>The connector</b><span>Links you to your hospital, your family and your care team.</span></button></li>
+        <li><button type="button" data-logo-part aria-pressed="false"><b>The smile</b><span>Feeling better is the whole point.</span></button></li>
+      </ol>
+      <p class="qm-hint">Drag the logo to turn it.</p>
     </div>
   </div>
 </section>
 
-<!-- ABOUT + TEAM -->
-<section class="sec" id="team" style="background: var(--sand-2);">
+<section class="stop" id="team" data-wash="paper" data-via="right">
   <div class="wrap about">
     <div class="reveal">
-      <div class="eyebrow">About QueroCura</div>
+      
       <h2 class="h-lg">Health information shouldn't be scattered — or silent when it matters most.</h2>
       <p class="lead" style="margin-top: 20px;">QueroCura started with a simple observation: how much time it takes for doctors to even begin treatment, and how much hassle it takes just to retrieve a patient's information before care can start at all. We built QueroCura to close that gap.</p>
       <div class="vals">
@@ -1069,32 +982,21 @@ html[data-lang="hi"] .h-xl { letter-spacing: -0.01em; line-height: 1.2; }
   </div>
 </section>
 
-<!-- HOSPITALS -->
-<section class="sec" id="hospitals">
-  <div class="wrap">
-    <div class="hosp reveal">
-      <div class="eyebrow" style="color: var(--mint);">For hospitals &amp; clinics</div>
-      <h2 class="h-lg">Hospital onboarding: meet your patients with their story already in hand.</h2>
-      <p class="lead">Connect your hospital, clinic or lab to QueroCura. With a patient’s approval you can see the vitals, medicines and results they choose to share, add notes and results back to their record, and never retype a history again. Nothing is visible without the patient saying yes, and they can take it back any time.</p>
-      <div class="hgrid">
-        <div><i>01</i><b>Apply &amp; get verified</b><span>Register with your licence number. Our team verifies every organisation before it can reach a single patient.</span></div>
-        <div><i>02</i><b>Connect with consent</b><span>Patients share a one-time code at your front desk, or approve your request in their app, choosing what you see and for how long.</span></div>
-        <div><i>03</i><b>Care together</b><span>Review charts, record visits and results, and give your team the right role: doctors, nurses, front desk, admins.</span></div>
-        <div><i>04</i><b>Every access on record</b><span>Two-step sign-in for staff, a tamper-evident audit log, and patients can see exactly who looked at what.</span></div>
-      </div>
-      <div class="cta-row">
-        <a href="hospital/setup/" class="btn btn-light">Set up your hospital or clinic <span class="arr">→</span></a>
-        <a href="hospital/#signin" class="btn btn-outline-light">Hospital sign in</a>
-      </div>
+<section class="stop" id="hospitals" data-wash="blue">
+  <div class="wrap two">
+    <div class="art"><span class="lens" data-spec="network" aria-hidden="true"></span></div>
+    <div>
+      <h2 class="h-lg">Hospitals: meet patients with their story already in hand.</h2>
+      <p class="lead">Connect your hospital, clinic or lab. With a patient’s approval you see the vitals, medicines and results they choose to share, and you can add notes and results back to their record. Nothing is visible without the patient saying yes.</p>
+      <div class="steps4"><div><b>Apply &amp; get verified</b><span>Register with your licence number. Our team verifies every organisation before it can reach a single patient.</span></div><div><b>Connect with consent</b><span>Patients share a one-time code at your front desk, or approve your request in their app, choosing what you see and for how long.</span></div><div><b>Care together</b><span>Review charts, record visits and results, and give your team the right role: doctors, nurses, front desk, admins.</span></div><div><b>Every access on record</b><span>Two-step sign-in for staff, a tamper-evident audit log, and patients can see exactly who looked at what.</span></div></div><div class="cta-row"><a href="hospital/setup/" class="btn btn-primary">Set up your hospital or clinic <span class="arr">→</span></a><a href="hospital/#signin" class="btn btn-ghost">Hospital sign in</a></div>
     </div>
   </div>
 </section>
 
-<!-- FAQ -->
-<section class="sec" id="faq" style="padding-top: 0;">
+<section class="stop" id="faq" data-wash="paper" data-via="right">
   <div class="wrap">
     <div class="center" style="max-width: 760px;">
-      <div class="eyebrow">Good to know</div>
+      
       <h2 class="h-lg">A few things people ask.</h2>
     </div>
     <div class="faq">
@@ -1110,27 +1012,23 @@ html[data-lang="hi"] .h-xl { letter-spacing: -0.01em; line-height: 1.2; }
   </div>
 </section>
 
-<!-- FINAL CTA + CONTACT -->
-<section class="sec" id="contact" style="padding-top: 0;">
+<section class="stop end" id="contact" data-wash="rose">
   <div class="wrap">
-    <div class="final reveal">
-      <h2>Feel better about your health, starting today.</h2>
-      <p>Free to join. Your Symptom Checker, Insights and Calendar are ready the moment you sign up.</p>
-      <div class="cta-row">
-        <a href="register/" class="btn btn-light" id="final-cta">Create your free account <span class="arr">→</span></a>
-        <a href="login/" class="btn btn-outline-light" id="final-signin">Sign in</a>
-      </div>
-      <p class="early">QueroCura is early — we haven't onboarded our first hospitals yet. Real reviews from real care teams will show up here as we do. If you'd like to be one of the first, <a href="hospital/#apply">apply to onboard your hospital</a>.</p>
+    <div class="end-heart" data-heart-end aria-hidden="true"></div>
+    <div class="last">
+    <h2 class="h-lg">All of it leads back to you.</h2>
+    <p class="lead">Free to join. Your symptom checker, insights and calendar are ready the moment you sign up.</p>
+    <div class="cta-row">
+      <a href="register/" class="btn btn-primary" id="final-cta">Create your free account <span class="arr">→</span></a>
+      <a href="login/" class="btn btn-ghost" id="final-signin">Sign in</a>
     </div>
-
-    <div class="center" style="margin-top: clamp(56px, 9vw, 96px); max-width: 640px;">
-      <div class="eyebrow">Say hello</div>
-      <h2 class="h-md">We'd genuinely love to hear from you.</h2>
-      <p class="muted" style="margin-top: 12px;">Whichever card you tap, one email opens — addressed to both of us. No picking the "right" inbox.</p>
     </div>
+    <p class="early">QueroCura is early — we haven't onboarded our first hospitals yet. Real reviews from real care teams will show up here as we do. If you'd like to be one of the first, <a href="hospital/#apply">apply to onboard your hospital</a>.</p>
+    <h2 class="h-md" style="margin-top: 110px;">We'd genuinely love to hear from you.</h2>
+    <p class="muted">Tap either card. One email opens, addressed to both of us.</p>
     <div class="contact">
-      <a class="ccard mail-link" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=saumit@querocura.com,udantika@querocura.com&amp;su=Hi%20QueroCura"><img src="assets/saumit-pradhan.jpg" alt="" loading="lazy" width="54" height="54"><span><b>Saumit Pradhan</b><small>Chief Technology Officer</small><span>Say hi →</span></span></a>
-      <a class="ccard mail-link" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=saumit@querocura.com,udantika@querocura.com&amp;su=Hi%20QueroCura"><img src="assets/0ab1e8250bd34d40919e07020aa459e5.jpg" alt="" loading="lazy" width="54" height="54"><span><b>Udantika Dhar</b><small>Chief Executive Officer</small><span>Say hi →</span></span></a>
+      <a class="ccard mail-link" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=saumit@querocura.com,udantika@querocura.com&amp;su=Hi%20QueroCura"><img src="assets/saumit-pradhan.jpg" alt="" loading="lazy" width="54" height="54"><span><b>Saumit Pradhan</b><small>Chief Technology Officer</small><span>Say hi</span></span></a>
+      <a class="ccard mail-link" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=saumit@querocura.com,udantika@querocura.com&amp;su=Hi%20QueroCura"><img src="assets/0ab1e8250bd34d40919e07020aa459e5.jpg" alt="" loading="lazy" width="54" height="54"><span><b>Udantika Dhar</b><small>Chief Executive Officer</small><span>Say hi</span></span></a>
     </div>
   </div>
 </section>
@@ -1149,7 +1047,7 @@ html[data-lang="hi"] .h-xl { letter-spacing: -0.01em; line-height: 1.2; }
         <a class="brand" href="./"><img src="assets/d4f7acc01b9438e998c9e7b9676584b0.png" alt="" width="40" height="37"><span data-no-i18n>Quero<b>Cura</b></span></a>
         <p class="blurb">Personalized care, right at home. Your health story in one trusted place.</p>
       </div>
-      <div><h4>Product</h4><nav aria-label="Product"><a href="#how">How it works</a><a href="#platform">Platform</a><a href="#brief">Doctor brief</a><a href="#emergency">Emergency Glass Door</a></nav></div>
+      <div><h4>Product</h4><nav aria-label="Product"><a href="#how">How it works</a><a href="#readings">Readings</a><a href="#brief">Doctor brief</a><a href="#emergency">Emergency Glass Door</a></nav></div>
       <div><h4>Solutions</h4><nav aria-label="Solutions"><a href="hospital-management-system/">Hospital management system</a><a href="clinic-management-software/">Clinic software</a><a href="medicine-reminder-app/">Medicine reminders</a><a href="family-health-app/">Family health</a><a href="personal-health-records/">Health records</a><a href="symptom-checker/">Symptom checker</a><a href="ai-medical-imaging/">AI imaging</a></nav></div>
       <div><h4>Company</h4><nav aria-label="Company"><a href="about/">About QueroCura</a><a href="#team">Our team</a><a href="blog/">Blog</a><a href="hospital/">For hospitals</a><a href="https://www.producthunt.com/posts/querocura" target="_blank" rel="noopener">Find us on Product Hunt</a></nav></div>
       <div><h4>Your account</h4><nav aria-label="Account"><a href="register/">Get started free</a><a href="login/">Sign in</a><a href="privacy-notice/">Privacy notice</a><a href="#faq">FAQ</a></nav></div>
@@ -1163,8 +1061,10 @@ html[data-lang="hi"] .h-xl { letter-spacing: -0.01em; line-height: 1.2; }
 
 <button id="to-top" type="button" aria-label="Back to top">↑</button>
 
+<script type="module" src="assets/js/qc-flow.js?v=8d29e03d"></script>
+<script src="assets/js/home-hello.js?v=c842d9bf"></script>
 <script type="module" src="assets/js/hospital-hero3d.js?v=e2b27613"></script>
-<script src="assets/js/home-2.js?v=127595bb"></script>
+<script src="assets/js/home-2.js?v=9110261f"></script>
 <script src="assets/js/home-cta.js?v=2885c5ff"></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "cf10cc866a9f4ffeb50a6ce35a72e773"}'></script><!-- End Cloudflare Web Analytics -->
 </body>

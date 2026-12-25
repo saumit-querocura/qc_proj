@@ -11,7 +11,7 @@
  */
 (function () {
   "use strict";
-  var KEY = "qc-lang", HI_V = "e57b4c00";
+  var KEY = "qc-lang", HI_V = "7cf24bda";
   var lang = "en";
   try { lang = localStorage.getItem(KEY) || ""; } catch (e) {}
   if (!/^(en|hi)$/.test(lang)) {
@@ -40,9 +40,9 @@
   function css() {
     var s = document.createElement("style");
     s.textContent =
-      ".qc-lang{font:700 12.5px/1 Manrope,'Noto Sans Devanagari',system-ui,sans-serif;padding:8px 12px;border-radius:999px;border:1.5px solid rgba(127,127,160,.4);background:transparent;color:inherit;cursor:pointer;white-space:nowrap}" +
+      ".qc-lang{font:700 12.5px/1 Mukta,'Noto Sans Devanagari',system-ui,sans-serif;padding:8px 12px;border-radius:999px;border:1.5px solid rgba(127,127,160,.4);background:transparent;color:inherit;cursor:pointer;white-space:nowrap}" +
       ".qc-lang:hover{border-color:#0e8f83;color:#0e8f83}" +
-      ".qc-lang.float{position:fixed;z-index:60;right:14px;bottom:14px;background:#fff;color:#100e2a;box-shadow:0 8px 24px -10px rgba(0,0,0,.4)}" +
+      ".qc-lang.float{position:fixed;z-index:60;right:14px;bottom:14px;background:#fff;color:#2a1238;box-shadow:0 8px 24px -10px rgba(0,0,0,.4)}" +
       "html[data-theme=dark] .qc-lang.float{background:#1e1c38;color:#fff}" +
       "html[data-lang=hi] body{line-height:1.7}" +
       "html[data-lang=hi] body *:not(.pin):not(.code){letter-spacing:normal!important}" +
@@ -320,7 +320,7 @@
     l.href = "https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap";
     document.head.appendChild(l);
     var s = document.createElement("style");
-    s.textContent = "html[data-lang=hi] body,html[data-lang=hi] button,html[data-lang=hi] input,html[data-lang=hi] select,html[data-lang=hi] textarea{font-family:Manrope,'Noto Sans Devanagari','Mangal',sans-serif}";
+    s.textContent = "html[data-lang=hi] body,html[data-lang=hi] button,html[data-lang=hi] input,html[data-lang=hi] select,html[data-lang=hi] textarea{font-family:Mukta,'Noto Sans Devanagari','Mangal',sans-serif}";
     document.head.appendChild(s);
   }
 

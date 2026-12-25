@@ -12,7 +12,7 @@
     var t = d.tiles || {}, html = "";
     var hero = '<div class="wk-hero"><div class="week">Your week in health · ' + esc(d.week_label) + '</div><h1>' + esc(d.headline) + '</h1><div class="wk-row">';
     if (d.score != null) {
-      hero += ring(d.score, d.score_color) + '<div><div style="font:800 18px \'Space Grotesk\',sans-serif">' + esc(d.band || "") + '</div>' +
+      hero += ring(d.score, d.score_color) + '<div><div style="font:800 18px \'Laila\',sans-serif">' + esc(d.band || "") + '</div>' +
         (d.score_delta ? '<div class="delta ' + (d.score_delta > 0 ? "up" : "down") + '">' + (d.score_delta > 0 ? "▲ up " : "▼ down ") + Math.abs(d.score_delta) + ' from last week</div>' : '<div style="opacity:.75;font-size:14px">First weekly snapshot saved. Next week you\'ll see how it moves.</div>') + '</div>';
     } else {
       hero += '<div style="opacity:.85;max-width:430px;line-height:1.55">Your health score appears once there\'s something to base it on. Log a reading, run a symptom check or upload a report and your story starts here.</div>';

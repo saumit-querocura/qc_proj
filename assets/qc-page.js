@@ -30,7 +30,7 @@
     var host = document.getElementById("toast-host");
     if (!host) { host = document.createElement("div"); host.id = "toast-host"; host.className = "toast-host"; document.body.appendChild(host); }
     var t = document.createElement("div");
-    t.style.cssText = "background:#100e2a;color:#fff;padding:11px 18px;border-radius:14px;font:600 13.5px Manrope,sans-serif;box-shadow:0 18px 40px -14px rgba(0,0,0,.5);border-left:4px solid " + (kind === "err" ? "#d24f28" : "#0e8f83") + ";max-width:92vw";
+    t.style.cssText = "background:#2a1238;color:#fff;padding:11px 18px;border-radius:14px;font:600 13.5px Mukta,sans-serif;box-shadow:0 18px 40px -14px rgba(0,0,0,.5);border-left:4px solid " + (kind === "err" ? "#d24f28" : "#0e8f83") + ";max-width:92vw";
     t.textContent = msg; host.appendChild(t);
     setTimeout(function () { t.style.transition = "opacity .3s"; t.style.opacity = "0"; setTimeout(function () { t.remove(); }, 320); }, 3400);
   }

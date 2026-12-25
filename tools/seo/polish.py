@@ -6,7 +6,7 @@ Run from build_seo.py.  Every change is idempotent (a second run changes nothing
 * a managed block before </head> with the shared effects layer (assets/qc-fx.css + qc-fx.js, deferred) on the pages
   that can take it, smooth cross-page transitions on the rest, a BreadcrumbList for the pages build_seo.py does not
   already manage, and a canonical URL where one is missing;
-* the aurora and reading-progress elements right after <body>;
+* the reading-progress element right after <body>;
 * width and height on logo and portrait images that lack them, so the layout does not shift as they load;
 * shorter <title> tags where the old one was cut off in search results (the on-page headline is left alone).
 """
@@ -95,12 +95,12 @@ def run(root: str, site: str) -> int:
         if trail:
             head.append(_crumbs(site, rel, trail))
         if fx:
-            head += ['<link rel="stylesheet" href="%sassets/qc-fx.css">' % up, '<script src="%sassets/js/qc-fx.js" defer></script>' % up]
+            head += ['<link rel="stylesheet" href="%sassets/qc-fx.css">' % up, '<link rel="stylesheet" href="%sassets/qc-bio.css">' % up, '<script type="module" src="%sassets/js/qc-flow.js"></script>' % up, '<script src="%sassets/js/qc-fx.js" defer></script>' % up]
         else:
             head.append("<style>@view-transition { navigation: auto; }</style>")
         s = s.replace("</head>", START + "\n" + "\n".join(head) + "\n" + END + "\n</head>", 1)
         if fx:
-            body = B_START + '<div class="progress" aria-hidden="true"></div><div class="aurora" aria-hidden="true"></div>' + B_END
+            body = B_START + '<div class="progress" aria-hidden="true"></div>' + B_END
             s = re.sub(r"<body([^>]*)>", lambda m: "<body%s>\n%s" % (m.group(1), body), s, count=1)
             if reveal and "data-fx-reveal" not in s:
                 s = s.replace("<body", '<body data-fx-reveal="%s"' % html.escape(reveal), 1)

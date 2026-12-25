@@ -92,20 +92,20 @@
 
   /* ---------------- settings card ---------------- */
   var CSS = '' +
-    '.qcp-card{background:#fff;border:1px solid rgba(16,14,42,.08);border-radius:20px;padding:22px 24px;margin-bottom:18px}' +
+    '.qcp-card{background:#fff;border:1px solid rgba(42,18,56,.08);border-radius:20px;padding:22px 24px;margin-bottom:18px}' +
     '.qcp-head{display:flex;align-items:center;gap:12px}.qcp-ic{width:38px;height:38px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:17px;background:#fdf1d8;flex:0 0 auto}' +
-    '.qcp-title{font:700 16.5px "Manrope",sans-serif;flex:1}.qcp-sub{font:500 13px/1.5 "Manrope",sans-serif;opacity:.65;margin:6px 0 0}' +
+    '.qcp-title{font:700 16.5px "Mukta",sans-serif;flex:1}.qcp-sub{font:500 13px/1.5 "Mukta",sans-serif;opacity:.65;margin:6px 0 0}' +
     '.qcp-switch{position:relative;width:48px;height:28px;flex:0 0 auto}.qcp-switch input{opacity:0;position:absolute;inset:0;width:100%;height:100%;margin:0;cursor:pointer;z-index:1}' +
-    '.qcp-switch i{position:absolute;inset:0;border-radius:999px;background:rgba(16,14,42,.2);transition:background .2s}.qcp-switch i:after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.3);transition:transform .2s}' +
+    '.qcp-switch i{position:absolute;inset:0;border-radius:999px;background:rgba(42,18,56,.2);transition:background .2s}.qcp-switch i:after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.3);transition:transform .2s}' +
     '.qcp-switch input:checked+i{background:#0e8f83}.qcp-switch input:checked+i:after{transform:translateX(20px)}.qcp-switch input:focus-visible+i{outline:2px solid #0e8f83;outline-offset:2px}.qcp-switch input:disabled{cursor:progress}' +
-    '.qcp-opts{margin-top:14px;display:flex;flex-direction:column;gap:2px}.qcp-opt{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-top:1px solid rgba(16,14,42,.07);font:600 13.5px/1.4 "Manrope",sans-serif;cursor:pointer}' +
+    '.qcp-opts{margin-top:14px;display:flex;flex-direction:column;gap:2px}.qcp-opt{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-top:1px solid rgba(42,18,56,.07);font:600 13.5px/1.4 "Mukta",sans-serif;cursor:pointer}' +
     '.qcp-opt input{margin-top:3px;width:17px;height:17px;accent-color:#0e8f83;flex:0 0 auto}.qcp-opt small{display:block;font-weight:500;opacity:.6;margin-top:2px}' +
-    '.qcp-actions{margin-top:12px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}.qcp-btn{border:1.5px solid rgba(16,14,42,.16);background:transparent;border-radius:999px;padding:8px 16px;font:700 12.5px "Manrope",sans-serif;cursor:pointer;color:inherit}.qcp-btn:hover{border-color:#0e8f83;color:#0e8f83}.qcp-btn[disabled]{opacity:.5;cursor:progress}' +
-    '.qcp-note{margin-top:12px;padding:10px 12px;border-radius:12px;background:rgba(201,138,16,.1);border:1px solid rgba(201,138,16,.28);font:600 12.5px/1.5 "Manrope",sans-serif}' +
-    '.qcp-toast{position:fixed;right:16px;bottom:16px;max-width:min(360px,calc(100vw - 32px));z-index:150;background:#fff;color:#100e2a;border:1px solid rgba(16,14,42,.1);border-radius:18px;padding:14px 16px;box-shadow:0 24px 50px -18px rgba(16,14,42,.4);font:500 13px/1.5 "Manrope",sans-serif;animation:qcpIn .3s ease}' +
-    '.qcp-toast b{display:block;font:700 14px "Manrope",sans-serif;margin-bottom:2px}.qcp-toast .qcp-actions{margin-top:10px}.qcp-toast .qcp-btn.go{background:#0e8f83;border-color:#0e8f83;color:#fff}' +
+    '.qcp-actions{margin-top:12px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}.qcp-btn{border:1.5px solid rgba(42,18,56,.16);background:transparent;border-radius:999px;padding:8px 16px;font:700 12.5px "Mukta",sans-serif;cursor:pointer;color:inherit}.qcp-btn:hover{border-color:#0e8f83;color:#0e8f83}.qcp-btn[disabled]{opacity:.5;cursor:progress}' +
+    '.qcp-note{margin-top:12px;padding:10px 12px;border-radius:12px;background:rgba(201,138,16,.1);border:1px solid rgba(201,138,16,.28);font:600 12.5px/1.5 "Mukta",sans-serif}' +
+    '.qcp-toast{position:fixed;right:16px;bottom:16px;max-width:min(360px,calc(100vw - 32px));z-index:150;background:#fff;color:#2a1238;border:1px solid rgba(42,18,56,.1);border-radius:18px;padding:14px 16px;box-shadow:0 24px 50px -18px rgba(42,18,56,.4);font:500 13px/1.5 "Mukta",sans-serif;animation:qcpIn .3s ease}' +
+    '.qcp-toast b{display:block;font:700 14px "Mukta",sans-serif;margin-bottom:2px}.qcp-toast .qcp-actions{margin-top:10px}.qcp-toast .qcp-btn.go{background:#0e8f83;border-color:#0e8f83;color:#fff}' +
     '@keyframes qcpIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}' +
-    'html[data-theme="dark"] .qcp-card,html[data-theme="dark"] .qcp-toast{background:#18162e;color:#f2f0f8;border-color:rgba(255,255,255,.12)}html[data-theme="dark"] .qcp-btn{border-color:rgba(255,255,255,.22)}' +
+    'html[data-theme="dark"] .qcp-card,html[data-theme="dark"] .qcp-toast{background:#26142f;color:#f2f0f8;border-color:rgba(255,255,255,.12)}html[data-theme="dark"] .qcp-btn{border-color:rgba(255,255,255,.22)}' +
     'html[data-theme="dark"] .qcp-ic{background:rgba(201,138,16,.2)}html[data-theme="dark"] .qcp-opt{border-color:rgba(255,255,255,.1)}@media (prefers-reduced-motion:reduce){.qcp-toast{animation:none}}';
   function injectCss() { if (document.getElementById("qcp-css")) return; var s = document.createElement("style"); s.id = "qcp-css"; s.textContent = CSS; document.head.appendChild(s); }
   function esc(s) { return window.QC ? QC.esc(s) : String(s); }

@@ -1,6 +1,6 @@
 const API_BASE = "https://app.querocura.com/api";
 const STORAGE_KEY = 'qc-theme';
-const SUN_ICON = '<svg width="17" height="17" viewBox="0 0 24 24" fill="none"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z" stroke="#100e2a" stroke-width="1.7" stroke-linejoin="round"/></svg>';
+const SUN_ICON = '<svg width="17" height="17" viewBox="0 0 24 24" fill="none"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z" stroke="#2a1238" stroke-width="1.7" stroke-linejoin="round"/></svg>';
 const MOON_ICON = '<svg width="17" height="17" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="4.4" stroke="#f2f0f8" stroke-width="1.7"/><path d="M12 3v2.4M12 18.6V21M3 12h2.4M18.6 12H21M5.6 5.6l1.7 1.7M16.7 16.7l1.7 1.7M18.4 5.6l-1.7 1.7M7.3 16.7l-1.7 1.7" stroke="#f2f0f8" stroke-width="1.7" stroke-linecap="round"/></svg>';
 
 function applyTheme(dark) {
@@ -32,8 +32,8 @@ const DIR_META = {
   rising:  { arrow: "↑", color: "#c98a10" },
   falling: { arrow: "↓", color: "#2f8fd1" },
   stable:  { arrow: "→", color: "#0e8f83" },
-  single_reading: { arrow: "•", color: "rgba(16,14,42,0.4)" },
-  no_data: { arrow: "—", color: "rgba(16,14,42,0.4)" },
+  single_reading: { arrow: "•", color: "rgba(42,18,56,0.4)" },
+  no_data: { arrow: "—", color: "rgba(42,18,56,0.4)" },
 };
 
 function sparklinePath(values, w, h, pad) {
@@ -133,13 +133,13 @@ function renderRisk(risk) {
   )).join("");
 }
 
-const SEV_COLORS = { emergency: "#b3182a", urgent: "#d24f28", caution: "#c98a10", watch: "#2f8fd1", info: "#6b6885" };
+const SEV_COLORS = { emergency: "#b3182a", urgent: "#d24f28", caution: "#c98a10", watch: "#2f8fd1", info: "#70597a" };
 function renderAlerts(alerts) {
   const card = document.getElementById("qc-alerts-card"), box = document.getElementById("qc-alerts-wrap");
   if (!alerts || !alerts.length) { card.style.display = "none"; return; }
   card.style.display = "";
   box.innerHTML = alerts.map(a =>
-    '<div class="alert-row" style="--ac:' + (SEV_COLORS[a.severity] || "#6b6885") + '"><div>' +
+    '<div class="alert-row" style="--ac:' + (SEV_COLORS[a.severity] || "#70597a") + '"><div>' +
       '<div class="alert-title">' + QC.esc(a.title) + '</div>' +
       (a.message ? '<div class="alert-msg">' + QC.esc(a.message) + '</div>' : '') +
       (a.href ? '<a class="alert-cta" href="' + QC.esc(a.href) + '">' + QC.esc(a.cta || "Open") + ' →</a>' : '') +
@@ -400,7 +400,7 @@ function initDaySelect() {
 /* ================= CuraVault records intelligence ================= */
 let qcRecords = null, recTab = "labs", recFlagged = false;
 const ST_COLOR = { normal: "#0e8f83", borderline: "#c98a10", abnormal: "#d24f28", critical: "#b3182a" };
-const CAT_COLOR = { urgent: "#b3182a", attention: "#d24f28", incidental: "#2f8fd1", normal: "#0e8f83", minor: "#2f8fd1", unclear: "#6b6885" };
+const CAT_COLOR = { urgent: "#b3182a", attention: "#d24f28", incidental: "#2f8fd1", normal: "#0e8f83", minor: "#2f8fd1", unclear: "#70597a" };
 const SEV_COLOR = { urgent: "#b3182a", attention: "#d24f28", watch: "#c98a10", info: "#2f8fd1" };
 const MOD_ICON = { "MRI": "🧲", "CT": "🩻", "PET-CT": "☢️", "X-ray": "🦴", "Ultrasound": "🔊", "Mammography": "🎗️", "DEXA": "🦴", "Echocardiogram": "🫀" };
 const OVERALL_WORD = { normal: "Normal", minor: "Minor findings", attention: "Review with doctor", urgent: "Needs prompt review", unclear: "Unclear" };
@@ -470,13 +470,13 @@ function renderLabs(L) {
     ['critical', 'abnormal', 'borderline', 'normal'].filter(k => S[k]).map(k => '<span class="sum-chip" style="--c:' + ST_COLOR[k] + '">' + S[k] + ' ' + k + '</span>').join("") +
     '<label class="toggle-row"><input type="checkbox" id="rec-flagged"' + (recFlagged ? " checked" : "") + '> Only show what needs attention</label></div>';
   (L.patterns || []).forEach(p => {
-    const c = SEV_COLOR[p.severity] || "#6b6885";
+    const c = SEV_COLOR[p.severity] || "#70597a";
     html += '<div class="pat" style="--c:' + c + '"><h3>' + esc(p.title) + '</h3><p>' + esc(p.summary) + '</p>' +
       '<div class="ev-chips">' + (p.evidence || []).map(e => '<span class="ev-chip" style="--c:' + (ST_COLOR[e.status] || "#0e8f83") + '">' + esc(e.name) + ' ' + esc(e.value) + ' ' + esc(e.unit) + '</span>').join("") + '</div>' +
       ((p.next_steps || []).length ? '<details><summary>What could help</summary><ul>' + p.next_steps.map(t => '<li>' + esc(t) + '</li>').join("") + '</ul></details>' : '') + '</div>';
   });
   if ((L.derived || []).length) {
-    html += '<div class="derived">' + L.derived.map(d => '<div class="dv"><small>' + esc(d.label) + '</small><b>' + esc(d.value) + ' <span style="display:inline;font:600 12px Manrope;opacity:.6">' + esc(d.unit) + '</span></b><span>' + esc(d.note) + '</span></div>').join("") + '</div>';
+    html += '<div class="derived">' + L.derived.map(d => '<div class="dv"><small>' + esc(d.label) + '</small><b>' + esc(d.value) + ' <span style="display:inline;font:600 12px Mukta;opacity:.6">' + esc(d.unit) + '</span></b><span>' + esc(d.note) + '</span></div>').join("") + '</div>';
   }
   (L.panels || []).forEach(p => {
     const items = recFlagged ? p.markers.filter(m => m.status !== "normal") : p.markers;
@@ -530,16 +530,16 @@ function renderImaging(I) {
     (sm.attention ? '<span class="sum-chip" style="--c:#d24f28">' + sm.attention + ' with findings to review</span>' : '') + (sm.normal ? '<span class="sum-chip" style="--c:#0e8f83">' + sm.normal + ' normal</span>' : '') +
     (sm.followups_due ? '<span class="sum-chip" style="--c:#2f8fd1">' + sm.followups_due + ' follow-up due</span>' : '') + '</div>';
   I.reports.forEach(r => {
-    const c = CAT_COLOR[r.overall] || "#6b6885";
+    const c = CAT_COLOR[r.overall] || "#70597a";
     html += '<div class="img-card"><div class="img-head"><div class="img-ic">' + (MOD_ICON[r.modality] || "🩻") + '</div><div style="flex:1;min-width:0"><div class="img-title">' + esc(r.title) + '</div>' +
       '<div class="img-meta">' + esc((r.modality || "Imaging") + (r.regions.length ? " · " + r.regions.slice(0, 2).join(", ") : "") + (r.study_date ? " · " + shortDate(r.study_date) : "")) + '</div></div>' +
       '<span class="st" style="--c:' + c + '">' + (OVERALL_WORD[r.overall] || r.overall) + '</span></div>' +
       '<p class="img-sum">' + esc(r.summary) + '</p>' +
       (r.impression_text ? '<p class="img-sum" style="font-size:13px;opacity:.8"><b>Radiologist\'s impression:</b> ' + esc(r.impression_text.slice(0, 380)) + '</p>' : '') +
       changeHtml(r.change) +
-      (r.scores || []).map(s => '<div class="find"><span class="st" style="--c:' + (LV_COLOR[s.level] || "#6b6885") + '">' + esc(s.system) + '</span><div><b>' + esc(s.label) + '</b><span class="ex">' + esc(s.meaning) + '</span></div></div>').join("") +
+      (r.scores || []).map(s => '<div class="find"><span class="st" style="--c:' + (LV_COLOR[s.level] || "#70597a") + '">' + esc(s.system) + '</span><div><b>' + esc(s.label) + '</b><span class="ex">' + esc(s.meaning) + '</span></div></div>').join("") +
       r.key_findings.map(f => {
-        const fc = CAT_COLOR[f.category] || "#6b6885";
+        const fc = CAT_COLOR[f.category] || "#70597a";
         const bits = [f.uncertain ? "possible" : "", f.side || "", f.level || "", (f.measurements[0] && f.measurements[0].text) || ""].filter(Boolean);
         return '<div class="find"><span class="st" style="--c:' + fc + '">' + (f.category === "incidental" ? "minor" : f.category) + '</span><div><b>' + esc(f.label) + (bits.length ? ' <span style="font-weight:600;opacity:.6">· ' + esc(bits.join(" · ")) + '</span>' : '') + '</b><span class="ex">' + esc(f.explanation) + '</span></div></div>';
       }).join("") + followUpHtml(r) +
@@ -568,7 +568,7 @@ function renderDocs(D, coverage) {
   if (!D.total) return '<div class="empty-state"><img src="../assets/6abe27005847b6683a14deef5164e1c7.png" alt=""><div class="es-title">Your vault is empty</div><div class="es-sub">Add reports, prescriptions and scans to CuraVault and QueroCura will read them for you.</div><button type="button" class="es-cta" data-href="../curavault/">Open CuraVault</button></div>';
   const max = Math.max.apply(null, Object.values(D.by_category));
   html += '<div class="cat-bars">' + Object.keys(D.by_category).map(k => '<div class="cat-bar"><span>' + esc(k.replace(/_/g, " ")) + '</span><i style="width:' + Math.max(8, D.by_category[k] / max * 220) + 'px"></i><span style="width:auto;text-transform:none">' + D.by_category[k] + '</span></div>').join("") + '</div>';
-  const STATE = { confirmed: ["Confirmed", "#0e8f83"], needs_review: ["Needs your review", "#c98a10"], read: ["Read by QueroCura", "#2f8fd1"], reading: ["Reading…", "#2f8fd1"], failed: ["Couldn't read", "#d24f28"], not_read: ["Not read yet", "#6b6885"] };
+  const STATE = { confirmed: ["Confirmed", "#0e8f83"], needs_review: ["Needs your review", "#c98a10"], read: ["Read by QueroCura", "#2f8fd1"], reading: ["Reading…", "#2f8fd1"], failed: ["Couldn't read", "#d24f28"], not_read: ["Not read yet", "#70597a"] };
   const KIND = { handwriting: "✍ Handwriting", scanned: "📷 Scan/photo", digital_pdf: "📄 Digital PDF", text: "📄 Text" };
   html += D.items.map(i => {
     const st = STATE[i.state] || STATE.not_read;
@@ -576,7 +576,7 @@ function renderDocs(D, coverage) {
     return '<div class="doc-row"><div><b>' + esc(i.title) + '</b><br><small>' + esc((i.category || "").replace(/_/g, " ")) + (i.date ? " · " + esc(shortDate(i.date)) : "") +
       (i.found.markers ? " · " + i.found.markers + " markers found" : "") + (i.found.medicines ? " · " + i.found.medicines + " medicines found" : "") + (i.unreadable ? " · text hard to read" : "") + '</small></div>' +
       '<div class="doc-tags"><span class="st" style="--c:' + st[1] + '">' + st[0] + '</span>' +
-      (i.reading.kind ? '<span class="st" style="--c:#6b6885">' + KIND[i.reading.kind] + (conf != null ? '<span class="conf-bar" style="--c:' + (conf < 0.75 ? "#c98a10" : "#0e8f83") + '"><i style="width:' + Math.round(conf * 100) + '%"></i></span>' : "") + '</span>' : '') +
+      (i.reading.kind ? '<span class="st" style="--c:#70597a">' + KIND[i.reading.kind] + (conf != null ? '<span class="conf-bar" style="--c:' + (conf < 0.75 ? "#c98a10" : "#0e8f83") + '"><i style="width:' + Math.round(conf * 100) + '%"></i></span>' : "") + '</span>' : '') +
       (i.state === "needs_review" ? '<a class="es-cta" style="text-decoration:none" href="../curavault/">Review</a>' : '') + '</div>' +
       (i.prescription ? '<div class="doc-extra">' + rxHtml(i.prescription) + '</div>' : '') +
       (i.tip ? '<div class="doc-extra"><div class="tip-box">📸 ' + esc(i.tip) + '</div></div>' : '') + '</div>';

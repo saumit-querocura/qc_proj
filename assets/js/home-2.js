@@ -140,10 +140,10 @@
     if (!svg) return;
     var n = 21, out = "", s = seed;
     var rnd = function () { s = (s * 9301 + 49297) % 233280; return s / 233280; };
-    var finder = function (x, y) { return '<rect x="' + x + '" y="' + y + '" width="7" height="7" fill="#100e2a"/><rect x="' + (x + 1) + '" y="' + (y + 1) + '" width="5" height="5" fill="#fff"/><rect x="' + (x + 2) + '" y="' + (y + 2) + '" width="3" height="3" fill="#100e2a"/>'; };
+    var finder = function (x, y) { return '<rect x="' + x + '" y="' + y + '" width="7" height="7" fill="#2a1238"/><rect x="' + (x + 1) + '" y="' + (y + 1) + '" width="5" height="5" fill="#fff"/><rect x="' + (x + 2) + '" y="' + (y + 2) + '" width="3" height="3" fill="#2a1238"/>'; };
     for (var y = 0; y < n; y++) for (var x = 0; x < n; x++) {
       var inF = (x < 8 && y < 8) || (x > 12 && y < 8) || (x < 8 && y > 12);
-      if (!inF && rnd() > 0.52) out += '<rect x="' + x + '" y="' + y + '" width="1" height="1" fill="#100e2a"/>';
+      if (!inF && rnd() > 0.52) out += '<rect x="' + x + '" y="' + y + '" width="1" height="1" fill="#2a1238"/>';
     }
     svg.innerHTML = out + finder(0, 0) + finder(14, 0) + finder(0, 14);
   }
@@ -171,8 +171,8 @@
     c.appendChild(top);
     c.appendChild(el("div", "res-name", t("Dengue-like viral fever")));
     var b = el("div", "res-bar"), i = el("i"); b.appendChild(i); c.appendChild(b);
-    c.appendChild(el("div", "res-line", "💧 " + t("Fluids in small, frequent sips")));
-    c.appendChild(el("div", "res-line", "⚠️ " + t("Go now if bleeding or a rash appears")));
+    c.appendChild(el("div", "res-line", t("Fluids in small, frequent sips")));
+    c.appendChild(el("div", "res-line", t("Go now if bleeding or a rash appears")));
     setTimeout(function () { i.style.width = "78%"; }, 400);
     return c;
   }
@@ -217,13 +217,13 @@
     later(play, at + 5200);
   }
   var heroVisible = true;
-  if ("IntersectionObserver" in window && hero) {
+  if ("IntersectionObserver" in window && chat) {
     new IntersectionObserver(function (es) {
       es.forEach(function (e) {
         if (e.isIntersecting && !heroVisible) { heroVisible = true; play(); }
         else if (!e.isIntersecting && heroVisible) { heroVisible = false; timers.forEach(clearTimeout); timers = []; }
       });
-    }, { threshold: 0.05 }).observe(hero);
+    }, { threshold: 0.05 }).observe(document.getElementById("stage") || chat);
   }
   play();
 

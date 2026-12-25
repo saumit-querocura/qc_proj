@@ -9,6 +9,7 @@ screens, not claims, and none of them names a medicine.
 from __future__ import annotations
 
 import html
+import re
 
 e = html.escape
 
@@ -149,3 +150,52 @@ def pick(p: dict) -> str:
     if p["audience"] == "consumer":
         return meds(hi)
     return dashboard(hi)
+
+
+# what is on the slide at the top of a page: first word found in the slug wins (names are in assets/js/qc-flow.js)
+SPECIMENS = [
+    ("imaging", "lungs", "blue"), ("medicine", "capsule", "teal"), ("pharmacy", "capsule", "teal"), ("dawai", "capsule", "teal"), ("family", "family", "rose"), ("maternity", "family", "rose"),
+    ("pregnancy", "family", "rose"), ("due-date", "family", "rose"), ("records", "dna", "iodine"), ("abha", "dna", "iodine"), ("glossary", "dna", "iodine"), ("specialties", "dna", "iodine"), ("symptom", "neurons", "blue"), ("lakshan", "neurons", "blue"),
+    ("blood-pressure", "heart", "rose"), ("bp", "heart", "rose"), ("heart", "heart", "rose"), ("sugar", "blood", "rose"), ("hba1c", "blood", "rose"), ("diabetes", "blood", "rose"), ("dialysis", "blood", "rose"),
+    ("diagnostic", "blood", "rose"), ("billing", "network", "iodine"), ("emergency", "heart", "rose"), ("theatre", "heart", "rose"), ("eye", "cell", "teal"), ("dental", "cell", "teal"), ("ortho", "cell", "iodine"),
+    ("bmi", "cell", "teal"), ("water", "cell", "blue"), ("calculator", "cell", "teal"), ("faq", "neurons", "blue"), ("guides", "brain", "lilac"), ("future", "brain", "lilac"), ("about", "heart", "rose"),
+    ("health-app", "heart", "rose"), ("hospital", "network", "blue"), ("clinic", "network", "blue"), ("connected", "network", "blue"),
+]
+
+
+# the picture behind the top of a page: assets/bio/<name>.webp, drawn by tools/bio/morning.js.  A clinic desk has a
+# tablet on it and "morning" and "doses" a phone; the page's product screen is laid on their glass.
+def scene(p: dict) -> tuple:
+    """(name of the picture, html of the screen on it)"""
+    slug, kind, hi = p["slug"], p.get("kind"), p.get("lang") == "hi"
+    def only(fn):                                   # the window alone, without the floating chips round it
+        h = fn(hi); a = h.index('<div class="win '); i, d = a, 0
+        for m in re.finditer(r"<(/?)div\b", h[a:]):
+            d += -1 if m.group(1) else 1
+            if d == 0:
+                i = a + m.end() + 1
+                break
+        return h[a:i]
+    if any(w in slug for w in ("family", "organise", "connected", "about", "maternity", "pregnancy", "due-date")):
+        return "cups", ""
+    if any(w in slug for w in ("medicine", "remind", "dawai", "water")):
+        return "doses", only(meds)
+    if any(w in slug for w in ("symptom", "lakshan")):
+        return "morning", only(chat)
+    if any(w in slug for w in ("records", "abha", "curavault")):
+        return "morning", only(vault)
+    if kind in ("tool", "guide", "pillar", "hub", "glossary") and slug != "specialties" or slug in ("faq", "calculators", "guides"):
+        return "reading", ""
+    if p["audience"] == "consumer" or slug in ("health-app", "hi"):
+        return "morning", only(meds)
+    for keys, fn in RULES:
+        if any(k in slug for k in keys) and fn in (invoice, queue, bedboard, scan, chart):
+            return "clinic", only(fn)
+    return "clinic", only(dashboard)
+
+
+def specimen(slug: str) -> tuple:
+    for word, spec, wash in SPECIMENS:
+        if word in slug:
+            return spec, wash
+    return "network", "blue"

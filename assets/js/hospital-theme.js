@@ -144,7 +144,7 @@
   }
 
   /* ------------------------------------------------------------------ putting it on the page */
-  var TYPE = { modern: "'Space Grotesk', sans-serif", clean: "'Manrope', sans-serif", classic: "'Fraunces', Georgia, serif" };
+  var TYPE = { modern: "'Laila', sans-serif", clean: "'Mukta', sans-serif", classic: "'Laila', Georgia, serif" };
   var C = null, ME = null, paintedDark = null;
 
   function isDark() { return document.documentElement.getAttribute("data-theme") === "dark"; }

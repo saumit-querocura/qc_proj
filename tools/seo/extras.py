@@ -146,7 +146,7 @@ def blog_related(root: str) -> int:
             continue
         s = open(p, encoding="utf-8").read()
         s2 = re.sub(re.escape(B_START) + r".*?" + re.escape(B_END) + r"\n?", "", s, flags=re.S)
-        block = (B_START + '\n<div style="margin-top: 40px; border-top: 1px solid rgba(16,14,42,0.1); padding-top: 24px;"><div style="font-size: 13px; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; color: #0e8f83; margin-bottom: 12px;">Keep reading</div>'
+        block = (B_START + '\n<div style="margin-top: 40px; border-top: 1px solid rgba(42,18,56,0.1); padding-top: 24px;"><div style="font-size: 13px; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; color: #0e8f83; margin-bottom: 12px;">Keep reading</div>'
                  + "".join('<a href="../../%s" style="display:block; font-size:17px; font-weight:700; padding:8px 0;">%s →</a>' % (u, html.escape(t)) for t, u in links) + "</div>\n" + B_END + "\n")
         marker = "      <!-- CTA -->"
         if marker not in s2:

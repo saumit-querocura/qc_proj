@@ -13,20 +13,20 @@
   var STAGE = 300, OUT = 512, MAX_FILE = 12 * 1024 * 1024;
 
   var CSS = '' +
-    '.qca-back{position:fixed;inset:0;z-index:300;background:rgba(16,14,42,.55);display:flex;align-items:center;justify-content:center;padding:16px;animation:qcaFade .18s ease}' +
-    '.qca-sheet{width:min(380px,100%);max-height:calc(100vh - 32px);overflow:auto;background:#fff;color:#100e2a;border-radius:24px;padding:22px 22px 18px;box-shadow:0 30px 70px -20px rgba(0,0,0,.5);font-family:"Manrope",sans-serif}' +
-    '.qca-sheet h3{margin:0 0 4px;font:700 18px "Space Grotesk","Manrope",sans-serif}.qca-sub{font-size:13px;opacity:.65;line-height:1.5;margin:0 0 14px}' +
-    '.qca-stage{position:relative;width:' + STAGE + 'px;max-width:100%;aspect-ratio:1;margin:0 auto 12px;border-radius:50%;overflow:hidden;background:#eef3f2;touch-action:none;cursor:grab;box-shadow:inset 0 0 0 1px rgba(16,14,42,.1)}' +
+    '.qca-back{position:fixed;inset:0;z-index:300;background:rgba(42,18,56,.55);display:flex;align-items:center;justify-content:center;padding:16px;animation:qcaFade .18s ease}' +
+    '.qca-sheet{width:min(380px,100%);max-height:calc(100vh - 32px);overflow:auto;background:#fff;color:#2a1238;border-radius:24px;padding:22px 22px 18px;box-shadow:0 30px 70px -20px rgba(0,0,0,.5);font-family:"Mukta",sans-serif}' +
+    '.qca-sheet h3{margin:0 0 4px;font:700 18px "Laila","Mukta",sans-serif}.qca-sub{font-size:13px;opacity:.65;line-height:1.5;margin:0 0 14px}' +
+    '.qca-stage{position:relative;width:' + STAGE + 'px;max-width:100%;aspect-ratio:1;margin:0 auto 12px;border-radius:50%;overflow:hidden;background:#eef3f2;touch-action:none;cursor:grab;box-shadow:inset 0 0 0 1px rgba(42,18,56,.1)}' +
     '.qca-sheet [hidden]{display:none!important}' +
     '.qca-stage video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scaleX(-1);background:#000}' +
     '.qca-stage.drag{cursor:grabbing}.qca-stage canvas{display:block;width:100%;height:100%}' +
     '.qca-empty{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;font-size:13px;font-weight:600;opacity:.6;text-align:center;padding:20px;pointer-events:none}.qca-empty span{font-size:42px}' +
     '.qca-zoom{display:flex;align-items:center;gap:10px;margin:0 6px 14px;font-size:16px}.qca-zoom input{flex:1;accent-color:#0e8f83}' +
     '.qca-row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:10px}' +
-    '.qca-btn{border:1.5px solid rgba(16,14,42,.16);background:transparent;color:inherit;border-radius:999px;padding:9px 16px;font:700 13px "Manrope",sans-serif;cursor:pointer}.qca-btn:hover{border-color:#0e8f83;color:#0e8f83}' +
+    '.qca-btn{border:1.5px solid rgba(42,18,56,.16);background:transparent;color:inherit;border-radius:999px;padding:9px 16px;font:700 13px "Mukta",sans-serif;cursor:pointer}.qca-btn:hover{border-color:#0e8f83;color:#0e8f83}' +
     '.qca-btn.primary{background:#0e8f83;border-color:#0e8f83;color:#fff}.qca-btn.primary:hover{background:#0b6f66;color:#fff}.qca-btn.danger:hover{border-color:#d24f28;color:#d24f28}.qca-btn[disabled]{opacity:.45;cursor:not-allowed}' +
     '.qca-foot{display:flex;gap:8px;justify-content:flex-end;margin-top:6px}.qca-priv{font-size:11.5px;opacity:.55;line-height:1.5;margin:10px 0 0;text-align:center}' +
-    '@keyframes qcaFade{from{opacity:0}to{opacity:1}}html[data-theme="dark"] .qca-sheet{background:#18162e;color:#f2f0f8}html[data-theme="dark"] .qca-btn{border-color:rgba(255,255,255,.22)}html[data-theme="dark"] .qca-stage{background:#100e2a}' +
+    '@keyframes qcaFade{from{opacity:0}to{opacity:1}}html[data-theme="dark"] .qca-sheet{background:#26142f;color:#f2f0f8}html[data-theme="dark"] .qca-btn{border-color:rgba(255,255,255,.22)}html[data-theme="dark"] .qca-stage{background:#2a1238}' +
     '@media (prefers-reduced-motion:reduce){.qca-back{animation:none}}';
   function injectCss() { if (document.getElementById("qca-css")) return; var s = document.createElement("style"); s.id = "qca-css"; s.textContent = CSS; document.head.appendChild(s); }
   function toast(m, k) { if (window.QC && QC.toast) QC.toast(m, k); }

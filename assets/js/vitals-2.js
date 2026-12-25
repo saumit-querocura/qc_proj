@@ -1,7 +1,7 @@
 var STORAGE_KEY = 'qc-theme';
 var root = document.documentElement;
 var SUN_ICON = '<svg width="17" height="17" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="4.2" stroke="#f2f0f8" stroke-width="1.7"/><path d="M12 3v2.2M12 18.8V21M21 12h-2.2M5.2 12H3M18.4 5.6l-1.5 1.5M7.1 16.9l-1.5 1.5M18.4 18.4l-1.5-1.5M7.1 7.1L5.6 5.6" stroke="#f2f0f8" stroke-width="1.7" stroke-linecap="round"/></svg>';
-var MOON_ICON = '<svg width="17" height="17" viewBox="0 0 24 24" fill="none"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z" stroke="#100e2a" stroke-width="1.7" stroke-linejoin="round"/></svg>';
+var MOON_ICON = '<svg width="17" height="17" viewBox="0 0 24 24" fill="none"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z" stroke="#2a1238" stroke-width="1.7" stroke-linejoin="round"/></svg>';
 function applyTheme(dark) {
   root.setAttribute('data-theme', dark ? 'dark' : 'light');
   try { localStorage.setItem(STORAGE_KEY, dark ? 'dark' : 'light'); } catch (e) {}
@@ -102,7 +102,7 @@ function emptyCardHtml(m) {
     '<div class="snap-ring-wrap"><svg width="62" height="62" viewBox="0 0 62 62"><circle class="snap-ring-bg" cx="31" cy="31" r="25" stroke-dasharray="4 5"/></svg>' +
     '<div class="snap-ring-inner"><span class="snap-ring-num">' + m.icon + '</span></div></div>' +
     '<div class="sc-label">' + m.label + '</div>' +
-    '<div class="sc-status" style="color:rgba(16,14,42,0.5)">No reading yet</div></a>';
+    '<div class="sc-status" style="color:rgba(42,18,56,0.5)">No reading yet</div></a>';
 }
 
 
@@ -125,13 +125,13 @@ function carriedFromHistory(history, m) {
 function carriedCardHtml(m, value, unit, ts) {
   const R = 30, C = 2 * Math.PI * R, range = RING_RANGES[m.key];
   const pct = m.key === "bp" ? 0.5 : Math.max(0.12, range ? clamp01((parseFloat(value) - range[0]) / (range[1] - range[0])) : 0.5);
-  const grey = "rgba(16,14,42,0.35)";
+  const grey = "rgba(42,18,56,0.35)";
   return '<div class="snap-card" title="Last logged ' + agoText(ts) + '">' +
     '<div class="snap-ring-wrap"><svg width="74" height="74" viewBox="0 0 74 74"><circle class="snap-ring-bg" cx="37" cy="37" r="' + R + '"/>' +
     '<circle class="snap-ring-fg" cx="37" cy="37" r="' + R + '" stroke="' + grey + '" stroke-dasharray="' + C + '" stroke-dashoffset="' + (C - pct * C) + '"/></svg>' +
     '<div class="snap-ring-inner"><span class="snap-ring-num">' + value + '</span>' + (unit ? '<span class="snap-ring-unit">' + unit + '</span>' : '') + '</div></div>' +
     '<div class="sc-label">' + m.label + '</div>' +
-    '<div class="sc-status" style="color:rgba(16,14,42,0.5)">Last logged ' + agoText(ts) + '</div></div>';
+    '<div class="sc-status" style="color:rgba(42,18,56,0.5)">Last logged ' + agoText(ts) + '</div></div>';
 }
 
 function renderSnapshot(latest, flags, history) {
@@ -246,7 +246,7 @@ async function loadHistory() {
 }
 
 function fireConfetti() {
-  const colors = ["#0e8f83", "#7c6fdb", "#2f8fd1", "#e0a52c"];
+  const colors = ["#0e8f83", "#8a5cc4", "#2f8fd1", "#e0a52c"];
   for (let i = 0; i < 26; i++) {
     const p = document.createElement("div");
     p.className = "confetti-piece";
