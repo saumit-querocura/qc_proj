@@ -614,10 +614,10 @@ html[data-lang="hi"] .h-xl { letter-spacing: -0.01em; line-height: 1.2; }
 .b3-hint { font: 600 12.5px/1.4 var(--body); color: #8f8bb0; }
 @media (prefers-reduced-motion: reduce) { .b3-cap.swap { animation: none; } }
 </style>
-<link rel="stylesheet" href="assets/qc-bio.css?v=6fd3decb"><link rel="stylesheet" href="assets/qc-home.css?v=39ecc155">
-<script src="assets/js/home-0.js?v=c8ffd1a2"></script>
+<link rel="stylesheet" href="assets/qc-bio.css?v=6fd3decb"><link rel="stylesheet" href="assets/qc-home.css?v=1a6beba0">
+<script src="assets/js/home-0.js?v=2559e000"></script>
 <script src="assets/qc-csp.js?v=5ab42760"></script>
-<script src="assets/qc-i18n.js?v=77fa0d89"></script>
+<script src="assets/qc-i18n.js?v=0c56af92"></script>
 <!-- fx:start (tools/seo/polish.py) -->
 <style>@view-transition { navigation: auto; }</style>
 <!-- fx:end -->
@@ -682,7 +682,7 @@ html[data-lang="hi"] .h-xl { letter-spacing: -0.01em; line-height: 1.2; }
 
 <!-- the slide -->
 <section class="hero hello" id="hero" data-wash="paper" data-body>
-  <figure class="morning" role="img" aria-label="A sunlit table: two cups of chai, marigolds in a brass pot, and a phone with QueroCura open, asking how you are.">
+  <figure class="morning" role="img" aria-label="A table by a window: two cups of chai, marigolds in a brass pot, and a phone with QueroCura open, asking how you are.">
     <span class="steam" aria-hidden="true"><i></i><i></i><i></i></span><span class="steam two" aria-hidden="true"><i></i><i></i></span>
     <div class="screen" id="hello-screen" aria-hidden="true">
       <div class="scr-top"><img src="assets/d4f7acc01b9438e998c9e7b9676584b0.png" alt="" width="40" height="37"><b data-no-i18n>QueroCura</b></div>
@@ -694,13 +694,12 @@ html[data-lang="hi"] .h-xl { letter-spacing: -0.01em; line-height: 1.2; }
     </div>
   </figure>
   <div class="wrap hello-in">
+    <p class="hi" id="hello-hi">Good morning.</p>
     <h1 class="h-xl">How are you feeling today?</h1>
     <p class="lead">Say it in your own words. QueroCura asks what a doctor would, tells you how urgent it is, and keeps your family's health together in one calm place.</p>
-    <div class="feel" id="hello-feel" role="group" aria-label="Try an example">
-      <button type="button" aria-pressed="true" data-say="head">My head hurts</button>
-      <button type="button" aria-pressed="false" data-say="sleep">I can't sleep</button>
-      <button type="button" aria-pressed="false" data-say="report">What does my report mean?</button>
-      <button type="button" aria-pressed="false" data-say="mum">I'm worried about Mum</button>
+    <div class="day" id="hello-day" role="group" aria-label="A day with QueroCura">
+      <div class="arc"><svg viewBox="0 0 400 74" preserveAspectRatio="none" aria-hidden="true"><path d="M0 74Q200 -50 400 74" fill="none"/></svg><span class="sun" aria-hidden="true"></span><input type="range" min="0" max="300" step="1" value="100" aria-label="Time of day"></div>
+      <div class="hours"><button type="button" data-h aria-pressed="false"><small>6 am</small> I can't sleep</button><button type="button" data-h aria-pressed="true"><small>10 am</small> My head hurts</button><button type="button" data-h aria-pressed="false"><small>5 pm</small> Worried about Mum</button><button type="button" data-h aria-pressed="false"><small>10 pm</small> My report</button></div>
     </div>
     <div class="cta-row">
       <a href="register/" class="btn btn-primary" id="hero-cta">Check your symptoms free <span class="arr">→</span></a>
@@ -748,6 +747,25 @@ html[data-lang="hi"] .h-xl { letter-spacing: -0.01em; line-height: 1.2; }
       <div class="float f-brief" data-depth="30">
         <div class="brief-row"><div class="qr" aria-hidden="true"><svg viewBox="0 0 21 21" id="qr-small"></svg></div><div><div class="f-k">Doctor brief</div><div class="f-v">Opened by your doctor</div><div class="f-s f-ok">✓ 2 minutes ago</div></div></div>
       </div>
+    </div>
+  </div>
+</section>
+
+<section class="stop" id="beat" data-wash="rose">
+  <div class="wrap two">
+    <div class="art"><span class="lens" data-spec="heart" aria-hidden="true"></span></div>
+    <div>
+      <h2 class="h-lg">This page can beat with your heart.</h2>
+      <p class="lead">Rest two fingers on your wrist, or on the side of your neck. Each time you feel a beat, tap. After a few, everything here moves at your rhythm.</p>
+      <div class="beat-row">
+        <button type="button" class="pad" id="beat-pad"><span>Tap</span></button>
+        <div class="beat-side" aria-live="polite">
+          <p class="beat-say" data-beat-say>Tap each time you feel a beat.</p>
+          <p class="beat-out" data-beat-out hidden><b data-beat-num data-no-i18n>72</b> <span>beats a minute, as you tapped it. Now scroll, and watch it flow.</span></p>
+          <button type="button" class="beat-stop" data-beat-stop hidden>Let it rest</button>
+        </div>
+      </div>
+      <p class="free">Your taps stay in this tab and are never sent. This is for fun, not a medical reading.</p>
     </div>
   </div>
 </section>
@@ -1016,6 +1034,7 @@ html[data-lang="hi"] .h-xl { letter-spacing: -0.01em; line-height: 1.2; }
   <div class="wrap">
     <div class="end-heart" data-heart-end aria-hidden="true"></div>
     <div class="last">
+    <p class="beat-end" data-beat-end hidden>Still beating with you.</p>
     <h2 class="h-lg">All of it leads back to you.</h2>
     <p class="lead">Free to join. Your symptom checker, insights and calendar are ready the moment you sign up.</p>
     <div class="cta-row">
@@ -1061,8 +1080,9 @@ html[data-lang="hi"] .h-xl { letter-spacing: -0.01em; line-height: 1.2; }
 
 <button id="to-top" type="button" aria-label="Back to top">↑</button>
 
-<script type="module" src="assets/js/qc-flow.js?v=8d29e03d"></script>
-<script src="assets/js/home-hello.js?v=c842d9bf"></script>
+<script type="module" src="assets/js/qc-flow.js?v=ff3bec5f"></script>
+<script src="assets/js/home-hello.js?v=e375772d"></script>
+<script src="assets/js/qc-beat.js?v=9413dd0a"></script>
 <script type="module" src="assets/js/hospital-hero3d.js?v=e2b27613"></script>
 <script src="assets/js/home-2.js?v=9110261f"></script>
 <script src="assets/js/home-cta.js?v=2885c5ff"></script>

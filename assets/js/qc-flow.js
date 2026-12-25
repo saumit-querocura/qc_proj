@@ -45,6 +45,11 @@ if (wanted && webgl()) {
   if (D.readyState === "complete") go(); else addEventListener("load", go, { once: true });
 } else root.classList.add("no-flow");
 
+/* the visitor's own rhythm, if they tapped it on the home page (assets/js/qc-beat.js): a push at each beat, then a glide */
+let beat = null; try { const b = JSON.parse(sessionStorage.getItem("qc-beat")); if (b && b.bpm > 25 && b.bpm < 245) beat = b; } catch (e) { /* private mode */ }
+addEventListener("qc-beat", (e) => { beat = e.detail; });
+const phase = () => (((Date.now() - beat.at) * beat.bpm / 60000) % 1 + 1) % 1;
+
 /* ================================================================== the specimens: 4 x 4 frames in one picture */
 const TAU = Math.PI * 2, rnd = Math.random, FR = 16;
 /* loop: seconds for one round (a beat, a breath); without it the 16 frames are a slow turn, and scrolling turns it too */
@@ -101,7 +106,7 @@ function start(T) {
     if (!CLIP[k]) k = "blood"; const p = pic(k); if (cur === k || !p.t || (mT < 1 && cur)) return; prev = cur; const a = prev && pics.get(prev);
     G.tA.value = a ? a.t : none; G.nA.value = a ? a.n : 1; G.zA.value = prev ? CLIP[prev].zoom || 1 : 1; G.tB.value = p.t; G.nB.value = p.n; G.zB.value = CLIP[k].zoom || 1; cur = k; mT = calm ? 1 : 0;
   }
-  function at16(k, t, y, o) { const c = CLIP[k]; let f; if (pics.get(k).n < 4) { o.set(0, 0, 0); return; } if (c.loop) { f = calm ? 0 : (t / c.loop % 1) * FR; o.set(Math.floor(f) % FR, (Math.floor(f) + 1) % FR, f % 1); } else { f = (0.5 + 0.5 * Math.sin((calm ? 0 : t * 0.45) + y * 0.0035)) * (FR - 1); const i = Math.min(FR - 2, Math.floor(f)); o.set(i, i + 1, f - i); } o.z = smooth(0.15, 0.85, o.z); }
+  function at16(k, t, y, o) { const c = CLIP[k]; let f; if (pics.get(k).n < 4) { o.set(0, 0, 0); return; } if (c.loop) { f = calm ? 0 : (k === "heart" && beat ? phase() : t / c.loop % 1) * FR; o.set(Math.floor(f) % FR, (Math.floor(f) + 1) % FR, f % 1); } else { f = (0.5 + 0.5 * Math.sin((calm ? 0 : t * 0.45) + y * 0.0035)) * (FR - 1); const i = Math.min(FR - 2, Math.floor(f)); o.set(i, i + 1, f - i); } o.z = smooth(0.15, 0.85, o.z); }
 
   const lens = new T.Group(); S.add(lens); lens.renderOrder = 5;
   const glass = new T.Mesh(new T.CircleGeometry(1, 96), new T.ShaderMaterial({ transparent: true, uniforms: G, vertexShader: "varying vec2 u;void main(){u=position.xy;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}",
@@ -165,14 +170,14 @@ function start(T) {
     const y = scrollY, dy = y - ls; ls = y; vel = mix(vel, clamp(dy / 16, -12, 12), 0.12); cam.position.x = W / 2; cam.position.y = -(y + H / 2); key.position.y = cam.position.y + 900;
     const dark = isDark() ? 1 : 0; dk = calm ? dark : mix(dk, dark, 0.12); wallU.uDark.value = dk; G.uDark.value = dk; wallU.uTime.value = t;
     // red cells: carried by the stream, and by you
-    off += dt * 46 + Math.abs(dy) * 0.35; const gap = rad * 1.02, n = Math.floor(L / gap); let c = 0; const y0 = -(y + H + 120), y1 = -(y - 120);
-    for (let i = 0; i < n && c < 520; i++) { const s = (i * gap + off) % (n * gap); at(s, v1); if (v1.y < y0 || v1.y > y1) continue; at(s + 8, v2); tg.subVectors(v2, v1).normalize(); const h = Math.sin(i * 12.9898) * 43758.5453, r1 = h - Math.floor(h), r2 = (r1 * 57.3) % 1, a = r1 * TAU + t * 0.5, q = rad * 0.42 * r2; v1.x += -tg.y * Math.cos(a) * q; v1.y += tg.x * Math.cos(a) * q; v1.z += Math.sin(a) * q; Q.setFromUnitVectors(UP, tg); E.set(r1 * 6 + t * (0.7 + r2), r2 * 6 + t * 0.4, r1 * 3); Q.multiply(Q2.setFromEuler(E)); const k = rad * (0.46 + r2 * 0.14) * smooth(0, 60, s) * smooth(n * gap, n * gap - 60, s); M.compose(v1, Q, sc3.setScalar(k)); rbc.setMatrixAt(c++, M); }
+    const push = beat && !calm ? Math.exp(-phase() * 5.5) : 0; off += dt * (beat ? 14 + 230 * push : 46) + Math.abs(dy) * 0.35; const gap = rad * 1.02, n = Math.floor(L / gap); let c = 0; const y0 = -(y + H + 120), y1 = -(y - 120);
+    for (let i = 0; i < n && c < 520; i++) { const s = (i * gap + off) % (n * gap); at(s, v1); if (v1.y < y0 || v1.y > y1) continue; at(s + 8, v2); tg.subVectors(v2, v1).normalize(); const h = Math.sin(i * 12.9898) * 43758.5453, r1 = h - Math.floor(h), r2 = (r1 * 57.3) % 1, a = r1 * TAU + t * 0.5, q = rad * 0.42 * r2; v1.x += -tg.y * Math.cos(a) * q; v1.y += tg.x * Math.cos(a) * q; v1.z += Math.sin(a) * q; Q.setFromUnitVectors(UP, tg); E.set(r1 * 6 + t * (0.7 + r2), r2 * 6 + t * 0.4, r1 * 3); Q.multiply(Q2.setFromEuler(E)); const k = rad * (0.46 + r2 * 0.14) * (1 + 0.13 * push) * smooth(0, 60, s) * smooth(n * gap, n * gap - 60, s); M.compose(v1, Q, sc3.setScalar(k)); rbc.setMatrixAt(c++, M); }
     rbc.count = c; rbc.instanceMatrix.needsUpdate = true;
     // the lens: settle at a stop, ride the vessel between stops
     if (docks.length) {
       const m = y + H / 2; let i = 0; while (i < docks.length - 1 && m > docks[i + 1].y) i++; const a = docks[i], b = docks[Math.min(i + 1, docks.length - 1)]; let u = b === a ? 0 : smooth(0.30, 0.74, (m - a.y) / (b.y - a.y)); if (m < a.y) u = 0;
       if (b.y - a.y > H * 2.2) u = m - a.y < (b.y - a.y) / 2 ? 0 : 1;            // too far apart to ride: wait at each end
-      at(mix(a.s, b.s, u), v1); if (u <= 0) v1.set(a.x, -a.y, 0); if (u >= 1) v1.set(b.x, -b.y, 0); const trip = Math.sin(u * Math.PI), r = mix(a.r, b.r, u) * (1 - 0.52 * trip) * 0.90;
+      at(mix(a.s, b.s, u), v1); if (u <= 0) v1.set(a.x, -a.y, 0); if (u >= 1) v1.set(b.x, -b.y, 0); const trip = Math.sin(u * Math.PI), r = mix(a.r, b.r, u) * (1 - 0.52 * trip) * 0.90 * (1 + 0.012 * push);
       lens.position.set(v1.x, v1.y, 40); lens.scale.setScalar(r); lens.rotation.set(calm ? 0 : Math.sin(t * 0.5) * 0.035 + trip * 0.12, calm ? 0 : Math.cos(t * 0.43) * 0.05, 0); dial.rotation.z = y * 0.0022; lens.visible = v1.y < y1 + r * 2 && v1.y > y0 - r * 2;
       const d = u < 0.5 ? a : b; show(d.e.dataset.spec);
       if (i < docks.length - 1 && docks[i + 1].y - m < H * 1.6) pic(CLIP[docks[i + 1].e.dataset.spec] ? docks[i + 1].e.dataset.spec : "blood");

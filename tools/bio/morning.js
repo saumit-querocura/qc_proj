@@ -2,7 +2,7 @@
 const M_SRC=`#version 300 es
 precision highp float;precision highp int;
 #define SCN 0
-out vec4 O;uniform vec2 R,OFF;uniform vec3 CP,CL;uniform float FOV,SEED,NIGHT;
+out vec4 O;uniform vec2 R,OFF;uniform vec3 CP,CL;uniform float FOV,SEED,NIGHT;uniform vec3 SUN,SC,ET;uniform vec2 WO;
 uint st;uint nx(){st=st*747796405u+2891336453u;uint w=((st>>((st>>28u)+4u))^st)*277803737u;return(w>>22u)^w;}float rn(){return float(nx())/4294967295.;}
 float h3(vec3 p){p=fract(p*.3183099+vec3(.71,.113,.419));p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}
 float vn(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(mix(mix(h3(i),h3(i+vec3(1,0,0)),f.x),mix(h3(i+vec3(0,1,0)),h3(i+vec3(1,1,0)),f.x),f.y),mix(mix(h3(i+vec3(0,0,1)),h3(i+vec3(1,0,1)),f.x),mix(h3(i+vec3(0,1,1)),h3(i+vec3(1,1,1)),f.x),f.y),f.z);}
@@ -101,13 +101,13 @@ vec3 N(vec3 p,float id){vec2 e=vec2(1.,-1.)*.0011;
 #define G(k) k*(map(p+k).x+bump(p+k,id))
  return normalize(G(e.xyy)+G(e.yyx)+G(e.yxy)+G(e.xxx));}
 float march(vec3 o,vec3 d,float b,int n){float t=.002;for(int i=0;i<n;i++){float h=map(o+d*t).x;if(h<.0006+.00008*t)return t;t+=h*.92;if(t>b)break;}return -1.;}
-const vec3 SUN=vec3(-.67,.50,.55);
+// SUN: where the sun is, SC: its colour, ET: the colour of the sky, WO: where the window sits; the time of day is these four
 // the window: two tall panes with bars, and a branch outside it
-float win(vec3 p){vec3 l=normalize(SUN),u=normalize(cross(vec3(0,1,0),l)),v=cross(l,u);float r1=sqrt(-2.*log(rn()+1e-6))*.026,a1=6.2832*rn();vec2 q=vec2(dot(p,u),dot(p,v))+r1*vec2(cos(a1),sin(a1));q-=vec2(-.25,1.75);
+float win(vec3 p){vec3 l=normalize(SUN),u=normalize(cross(vec3(0,1,0),l)),v=cross(l,u);float r1=sqrt(-2.*log(rn()+1e-6))*.026,a1=6.2832*rn();vec2 q=vec2(dot(p,u),dot(p,v))+r1*vec2(cos(a1),sin(a1));q-=WO;
  vec2 g=abs(q)-vec2(1.95,1.62);if(max(g.x,g.y)>0.)return 0.;if(abs(q.x)<.075||abs(q.y-.35)<.04||abs(abs(q.x)-1.0)<.032)return 0.;
  float s=1.;vec2 b=q-vec2(-2.05,.62);b=ro(-.16)*b;if(abs(b.y+.10*sin(b.x*2.))<.022&&b.x<2.9&&b.x>0.)s=0.;for(int i=0;i<13;i++){float f=float(i);vec2 c=b-vec2(.15+f*.2,-.10*sin((.15+f*.2)*2.));c=ro((i%2==0?1.:-1.)*(.85+.25*sin(f*3.)))*c;c.x-=.23;float w=.10*(1.-pow(abs(c.x)/.24,2.));if(abs(c.x)<.24&&abs(c.y)<w)s=0.;}return s;}
 vec3 env(vec3 d){vec3 a=mix(vec3(.50,.40,.36),vec3(.86,.80,.78),smoothstep(-.4,.9,d.y));a+=vec3(5.2,5.4,6.0)*smoothstep(.62,.80,dot(d,normalize(vec3(-.86,.30,.42))))*step(.03,abs(fract(d.y*2.6)-.5));a+=vec3(1.5,1.15,.95)*smoothstep(.5,.9,dot(d,normalize(vec3(.6,.35,.75))));
- vec3 n=vec3(.042,.030,.085)+vec3(.10,.13,.26)*smoothstep(.62,.80,dot(d,normalize(vec3(-.86,.30,.42))))+vec3(.30,.13,.045)*smoothstep(.1,.95,dot(d,normalize(vec3(.75,.45,.5))));return mix(a,n,NIGHT);}
+ vec3 n=vec3(.042,.030,.085)+vec3(.10,.13,.26)*smoothstep(.62,.80,dot(d,normalize(vec3(-.86,.30,.42))))+vec3(.30,.13,.045)*smoothstep(.1,.95,dot(d,normalize(vec3(.75,.45,.5))));return mix(a*ET,n,NIGHT);}
 const vec3 LP=vec3(2.75,3.05,.95);
 vec3 cosd(vec3 n){float a=rn()*6.2832,u=rn()*2.-1.;return normalize(n+vec3(sqrt(1.-u*u)*vec2(cos(a),sin(a)),u)*.999);}
 void mat(float id,vec3 p,out vec3 c,out float ro_,out float me,out float ct,out float tr){c=vec3(.8);ro_=.5;me=0.;ct=0.;tr=0.;
@@ -131,14 +131,14 @@ void mat(float id,vec3 p,out vec3 c,out float ro_,out float me,out float ct,out 
  else if(id<9.5){c=mix(vec3(.08,.24,.07),vec3(.20,.42,.12),fb(p*9.));tr=.35;ct=.3;ro_=.4;}
  else if(id<19.5){int i=int(id-10.+.5);vec3 q=toF(p,i);float l=length(q*vec3(1,1.22,1))/F[i].w;float k=smoothstep(.1,1.05,l);bool y=(i==1||i==3||i==6);c=y?mix(vec3(.86,.42,.02),vec3(1.,.74,.10),k):mix(vec3(.72,.13,.01),vec3(1.,.42,.03),k);c*=.88+.24*vn(q*22.);if(q.y<-.55*F[i].w&&length(q.xz)<F[i].w*.5)c=vec3(.18,.36,.10);tr=.42;}
  else{c=id<20.5?vec3(1.,.45,.04):vec3(1.,.72,.10);tr=.35;}}
-vec3 direct(vec3 p,vec3 n,float tr){vec3 s=vec3(0);vec3 l=normalize(SUN);float nl=dot(n,l),k=nl>0.?nl*(1.-tr*.5):-nl*tr;if(k>0.){float w=win(p);if(w>0.){vec3 o=p+(nl>0.?n:-n)*.004;vec3 ld=normalize(l+.012*(vec3(rn(),rn(),rn())-.5));if(march(o,ld,6.,110)<0.)s+=k*mix(vec3(6.6,5.0,3.5),vec3(.10,.15,.28),NIGHT);}}
+vec3 direct(vec3 p,vec3 n,float tr){vec3 s=vec3(0);vec3 l=normalize(SUN);float nl=dot(n,l),k=nl>0.?nl*(1.-tr*.5):-nl*tr;if(k>0.){float w=win(p);if(w>0.){vec3 o=p+(nl>0.?n:-n)*.004;vec3 ld=normalize(l+.012*(vec3(rn(),rn(),rn())-.5));if(march(o,ld,6.,110)<0.)s+=k*mix(SC,vec3(.10,.15,.28),NIGHT);}}
  if(NIGHT>.5){vec3 q=LP+.28*(vec3(rn(),rn(),rn())-.5)-p;float d=length(q);q/=d;nl=dot(n,q);k=nl>0.?nl*(1.-tr*.5):-nl*tr;if(k>0.&&march(p+(nl>0.?n:-n)*.004,q,d-.1,100)<0.)s+=k*vec3(15.,7.6,3.3)/(d*d*(.7+.12*d)+.35);}return s;}
 void main(){vec2 f=gl_FragCoord.xy+OFF;st=uint(f.x)*1973u+uint(f.y)*9277u+uint(SEED)*26699u|1u;nx();nx();vec2 u=(f+vec2(rn()+rn()-1.,rn()+rn()-1.)*.6-R*.5)/R.x*2.*tan(FOV*.00872665);
  vec3 w=normalize(CL-CP),x=normalize(cross(w,vec3(0,1,0))),y=cross(x,w),rd=normalize(w+u.x*x+u.y*y),o=CP;{float a=rn()*6.2832,r=sqrt(rn())*.055;vec3 fp=CP+rd*length(CP-vec3(1.2,.8,.3))/dot(rd,w);o+=(x*cos(a)+y*sin(a))*r;rd=normalize(fp-o);}
  vec3 L=vec3(0),T=vec3(1);for(int b=0;b<5;b++){float t=march(o,rd,30.,b==0?260:120);if(t<0.){L+=T*min(env(rd),b==0?vec3(1.):vec3(7.));break;}vec3 p=o+rd*t;float id=map(p).y;vec3 n=N(p,id);if(dot(n,rd)>0.)n=normalize(n-1.02*rd*dot(n,rd));vec3 c;float r,me,ct,tr;mat(id,p,c,r,me,ct,tr);
   if(id==48.){if(rn()<.09)rd=reflect(rd,n);else T*=.97;o=p+rd*.012;continue;}
   float F0=.04+.96*pow(1.-max(-dot(n,rd),0.),5.);vec3 rj=r*r*(vec3(rn(),rn(),rn())-.5)*2.4;
-  if(me>.5){T*=c;rd=normalize(reflect(rd,n)+rj);if(dot(rd,n)<0.)rd=reflect(rd,n);o=p+n*.004;if(NIGHT>.5){vec3 q=normalize(LP-p);L+=T*vec3(5.,2.8,1.2)*pow(max(dot(rd,q),0.),260.);}else L+=T*vec3(14.,11.,8.)*pow(max(dot(rd,normalize(SUN)),0.),240.)*win(p);continue;}
+  if(me>.5){T*=c;rd=normalize(reflect(rd,n)+rj);if(dot(rd,n)<0.)rd=reflect(rd,n);o=p+n*.004;if(NIGHT>.5){vec3 q=normalize(LP-p);L+=T*vec3(5.,2.8,1.2)*pow(max(dot(rd,q),0.),260.);}else L+=T*SC*2.2*pow(max(dot(rd,normalize(SUN)),0.),240.)*win(p);continue;}
   if(ct>0.&&rn()<F0*ct){rd=normalize(reflect(rd,n)+rj);if(dot(rd,n)<0.)rd=reflect(rd,n);if(NIGHT>.5)L+=T*vec3(5.,2.8,1.2)*pow(max(dot(rd,normalize(LP-p)),0.),400.);o=p+n*.004;continue;}
   if(id==4.&&NIGHT>.5)L+=T*c*.55;
   T*=c;L+=T*min(direct(p,n,tr),vec3(9.));float q=max(T.x,max(T.y,T.z));if(b>1){if(rn()>q)break;T/=q;}if(rn()<tr*.45)n=-n;rd=cosd(n);o=p+n*.004;}
@@ -147,7 +147,7 @@ const M_POST=`#version 300 es
 precision highp float;uniform sampler2D A;uniform float K,EX;out vec4 O;void main(){vec3 c=texelFetch(A,ivec2(gl_FragCoord.xy),0).rgb*K*EX;c=(c*(2.51*c+.03))/(c*(2.43*c+.59)+.14);O=vec4(pow(clamp(c,0.,1.),vec3(1./2.2)),1.);}`;
 window.morning=async function(o){const w=o.w,h=o.h;cv=document.createElement('canvas');cv.width=w;cv.height=h;gl=cv.getContext('webgl2',{preserveDrawingBuffer:true,antialias:false});gl.getExtension('EXT_color_buffer_float');gl.getExtension('EXT_float_blend');gl.bindVertexArray(gl.createVertexArray());const t0=performance.now(),P=prog(M_SRC.replace('SCN 0','SCN '+(o.scn||0))),Q=prog(M_POST);window.tc=performance.now()-t0;
  const tx=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,tx);gl.texStorage2D(gl.TEXTURE_2D,1,gl.RGBA32F,w,h);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.NEAREST);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.NEAREST);gl.bindFramebuffer(gl.FRAMEBUFFER,gl.createFramebuffer());gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,tx,0);gl.viewport(0,0,w,h);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);
- gl.useProgram(P);const u=k=>gl.getUniformLocation(P,k);gl.uniform2f(u('R'),o.vw||w,h);gl.uniform2f(u('OFF'),o.ox||0,0);gl.uniform3fv(u('CP'),o.cam);gl.uniform3fv(u('CL'),o.look);gl.uniform1f(u('FOV'),o.fov);gl.uniform1f(u('NIGHT'),o.night?1:0);gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE);gl.enable(gl.SCISSOR_TEST);const ts=128;let i=0;const T0=performance.now();
+ gl.useProgram(P);const u=k=>gl.getUniformLocation(P,k);gl.uniform2f(u('R'),o.vw||w,h);gl.uniform2f(u('OFF'),o.ox||0,0);gl.uniform3fv(u('CP'),o.cam);gl.uniform3fv(u('CL'),o.look);gl.uniform1f(u('FOV'),o.fov);gl.uniform1f(u('NIGHT'),o.night?1:0);gl.uniform3fv(u('SUN'),o.sun||[-.67,.5,.55]);gl.uniform3fv(u('SC'),o.sc||[6.6,5,3.5]);gl.uniform3fv(u('ET'),o.et||[1,1,1]);gl.uniform2fv(u('WO'),o.wo||[-.25,1.75]);gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE);gl.enable(gl.SCISSOR_TEST);const ts=128;let i=0;const T0=performance.now();
  // short batches, each waited for: a long queue makes the graphics driver give up
  const settle=async()=>{const f=gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE,0);gl.flush();const t=performance.now();for(;;){const r=gl.clientWaitSync(f,0,0);if(r===gl.ALREADY_SIGNALED||r===gl.CONDITION_SATISFIED)break;if(gl.isContextLost()||r===gl.WAIT_FAILED||performance.now()-t>15000)throw Error('lost');await new Promise(r=>setTimeout(r,0))}gl.deleteSync(f)};
  let q=0;for(;i<o.n;i++){gl.uniform1f(u('SEED'),i*7+1+(o.seed||0)*5001);for(let y=0;y<h;y+=ts)for(let x=0;x<w;x+=ts){gl.scissor(x,y,ts,ts);gl.drawArrays(gl.TRIANGLES,0,3);if(++q%12===0)await settle()}await settle()}
