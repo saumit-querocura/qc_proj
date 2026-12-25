@@ -90,9 +90,8 @@ html[data-hour="night"] .screen { background: linear-gradient(#fbeee6, #f6dfe0);
 /* on a wide screen the words are written on the wall, so they follow its light and not the page's */
 @media (min-width: 961px) {
   .hello, .nav { --t: .6s; } .bio .hello { color: var(--ink); transition: color .6s; }
-  html[data-hour="night"] .hello, html[data-hour="night"] .nav:not(.scrolled) { --ink: #fff6ef; --ink-2: #f6e6de; --paper: rgba(60,24,40,.62); --line: rgba(255,230,206,.22); --arc: rgba(255,226,196,.65); } html[data-hour="night"] .bio .hello :is(.lead, .free) { color: #f6e6de; } html[data-hour="night"] .hi { color: #f7cd92; } html[data-hour="night"] .hours button[aria-pressed="true"] { background: #ffe6d3; color: #2a1238; } html[data-hour="night"] .bio .hello .btn-ghost { background: rgba(38,16,44,.5); color: #fff3ec; border-color: rgba(255,230,206,.3); }
-  html[data-theme="dark"]:not([data-hour="night"]) .nav:not(.scrolled) .nav-hosp { color: #2a1238; background: rgba(226,222,250,.9); }
-  html[data-theme="dark"]:not([data-hour="night"]) .hello, html[data-theme="dark"]:not([data-hour="night"]) .nav:not(.scrolled) { --ink: #2a1238; --ink-2: #48324f; --paper: rgba(255,252,248,.8); --line: rgba(42,18,56,.14); --arc: rgba(120,70,30,.5); } html[data-theme="dark"]:not([data-hour="night"]) .bio .hello :is(.lead, .free) { color: #46304f; } html[data-theme="dark"]:not([data-hour="night"]) .hi { color: #8a4a1c; } html[data-theme="dark"]:not([data-hour="night"]) .hours button[aria-pressed="true"] { background: #3c1a4d; color: #fff; } html[data-theme="dark"]:not([data-hour="night"]) .bio .hello .btn-ghost { background: rgba(255,252,248,.7); color: #2a1238; border-color: rgba(42,18,56,.16); }
+  html[data-hour="night"] .hello { --ink: #fff6ef; --ink-2: #f6e6de; --paper: rgba(60,24,40,.62); --line: rgba(255,230,206,.22); --arc: rgba(255,226,196,.65); } html[data-hour="night"] .bio .hello :is(.lead, .free) { color: #f6e6de; } html[data-hour="night"] .hi { color: #f7cd92; } html[data-hour="night"] .hours button[aria-pressed="true"] { background: #ffe6d3; color: #2a1238; } html[data-hour="night"] .bio .hello .btn-ghost { background: rgba(38,16,44,.5); color: #fff3ec; border-color: rgba(255,230,206,.3); }
+  html[data-theme="dark"]:not([data-hour="night"]) .hello { --ink: #2a1238; --ink-2: #48324f; --paper: rgba(255,252,248,.8); --line: rgba(42,18,56,.14); --arc: rgba(120,70,30,.5); } html[data-theme="dark"]:not([data-hour="night"]) .bio .hello :is(.lead, .free) { color: #46304f; } html[data-theme="dark"]:not([data-hour="night"]) .hi { color: #8a4a1c; } html[data-theme="dark"]:not([data-hour="night"]) .hours button[aria-pressed="true"] { background: #3c1a4d; color: #fff; } html[data-theme="dark"]:not([data-hour="night"]) .bio .hello .btn-ghost { background: rgba(255,252,248,.7); color: #2a1238; border-color: rgba(42,18,56,.16); }
 }
 #feel { overflow-x: clip; }
 /* tap along with your pulse */
@@ -128,3 +127,16 @@ html[data-hour="night"] .screen { background: linear-gradient(#fbeee6, #f6dfe0);
 @media (prefers-reduced-motion: reduce) { .steam i { animation: none; opacity: .5; } .talk .say, .talk .opts { animation: none; } }
 
 @media (max-width: 380px) { html[lang^="hi"] .nav-in { gap: 10px; } html[lang^="hi"] .topbar-right { gap: 6px; } html[lang^="hi"] .nav .brand img { width: 34px; height: auto; } html[lang^="hi"] .nav .brand { font-size: 19px; } }
+
+/* the menu rides on its own bar, so it reads clearly over the picture at every hour */
+.bio .nav, .bio .nav.scrolled { background: none; border: 0; -webkit-backdrop-filter: none; backdrop-filter: none; } .bio .nav-in { position: relative; isolation: isolate; box-sizing: border-box; width: min(1300px, 100% - 24px); max-width: none; margin-inline: auto; padding: 0 16px 0 20px; }
+.bio .nav-in::before { content: ""; position: absolute; z-index: -1; inset: 7px 0 3px; border-radius: 22px; background: rgba(255,252,248,.95); -webkit-backdrop-filter: saturate(1.4) blur(16px); backdrop-filter: saturate(1.4) blur(16px); box-shadow: 0 0 0 1px rgba(96,60,36,.12), 0 1px 2px rgba(74,40,30,.06), 0 18px 34px -20px rgba(74,40,30,.45); }
+html[data-theme="dark"] .bio .nav-in::before { background: rgba(37,18,46,.95); box-shadow: 0 0 0 1px rgba(255,230,206,.16), 0 18px 34px -18px rgba(0,0,0,.7); }
+.bio .nav-links a { color: var(--ink); font-size: 15px; } .bio .nav-links a:hover, .bio .nav-links a.on { background: color-mix(in srgb, var(--teal) 13%, transparent); color: var(--ink); }
+.bio .nav .icon-btn, .bio .nav .qc-lang { box-shadow: none; }
+@media (max-width: 1360px) { .bio .nav-links .opt { display: none; } }
+@media (min-width: 1081px) and (max-width: 1200px) { .bio .nav-in { gap: 12px; } .bio .nav-links { gap: 0; } .bio .nav-links a { padding-inline: 9px; } .bio .topbar-right { gap: 7px; } }
+@media (max-width: 720px) { .bio .nav-in { width: calc(100% - 16px); padding: 0 10px 0 12px; } .bio .nav-in::before { border-radius: 20px; } }
+@media (min-width: 1441px) { html[lang^="hi"] .bio .nav-in { width: min(1390px, 100% - 24px); } }
+@media (max-width: 400px) { .bio .nav-in { gap: 8px; } .bio .topbar-right { gap: 6px; } .bio .nav .brand { gap: 7px; font-size: 19px; } .bio .nav .brand img { width: 34px; height: auto; } }
+@media (max-width: 345px) { .bio .nav .brand > span { display: none; } }
